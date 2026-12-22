@@ -1,1 +1,373 @@
-<h1>Hello</h1>
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyzen Shop</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="bg-blur-1"></div>
+    <div class="bg-blur-2"></div>
+
+    <!-- ========== HEADER ========== -->
+      <header class="header" id="header">
+    <nav class="nav-container">
+
+        <!-- اللوقو -->
+        <a href="index.html" class="logo">
+            <span class="logo-main">Hyzen</span>
+            <div class="logo-bottom">
+                <span class="logo-line"></span>
+                <span class="logo-sub">SHOP</span>
+            </div>
+        </a>
+
+        
+        <!-- أيقونات -->
+        <div class="nav-actions">
+           <div class="nav-icons-group">
+
+    <!-- ✅ Sign In / User Profile (Auto-detect) -->
+    <div class="user-auth-area" id="userAuthArea">
+        <!-- سيتم تعبئته بواسطة JavaScript -->
+    </div>
+
+    <a href="cart.html" class="icon-btn cart-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+    </a>
+
+    <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+    </button>
+
+</div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="call.html">Call</a>
+        <a href="about.html">About</a>
+        <a href="cart.html">Cart</a>
+        <a href="signin.html">Sign In</a>
+    </div>
+</header>
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Start Shopping</h1>
+            <p class="hero-desc">Digital goods, delivered instantly. Browse the shop and find something worth keeping.</p>
+
+            
+<div class="search-container">
+    <div class="search-box-wrapper">
+        <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+</div>
+
+          
+    </section>
+
+    <!-- ========== POPULAR PRODUCTS ========== -->
+    <section class="products-section">
+        <div class="section-header">
+            <span class="section-tag">Trending Now</span>
+            <h2 class="section-title">Most Popular</h2>
+            <p class="section-desc">Discover what everyone's buying right now</p>
+        </div>
+
+        <div class="products-grid" id="popularProducts"></div>
+
+        <div class="shop-btn-wrap">
+    <a href="shop.html" class="premium-btn">
+        <svg class="premium-btn-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+
+        <div class="premium-txt-wrapper">
+            <span class="premium-letter">G</span>
+            <span class="premium-letter">o</span>
+            <span class="premium-letter">&nbsp;</span>
+            <span class="premium-letter">t</span>
+            <span class="premium-letter">o</span>
+            <span class="premium-letter">&nbsp;</span>
+            <span class="premium-letter">S</span>
+            <span class="premium-letter">h</span>
+            <span class="premium-letter">o</span>
+            <span class="premium-letter">p</span>
+        </div>
+
+        <svg class="premium-btn-arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+        </svg>
+    </a>
+</div>
+    </section>
+<!-- ========== WHY CHOOSE US ========== -->
+<!-- ========== WHY CHOOSE US ========== -->
+<section class="why-section">
+    <div class="section-header">
+        <span class="section-tag">Why Us</span>
+        <h2 class="section-title">Why Choose Hyzen</h2>
+        <p class="section-desc">Premium service trusted by thousands of gamers worldwide</p>
+    </div>
+
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <h3 class="why-title">Happy Buyers</h3>
+            <p class="why-desc">A community of satisfied gamers who love our service and products.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+            </div>
+            <h3 class="why-title">Trusted Sellers</h3>
+            <p class="why-desc">All sellers are verified to provide a safe and secure marketplace.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+            </div>
+            <h3 class="why-title">Fast Delivery</h3>
+            <p class="why-desc">Get your items instantly with our fast and reliable delivery system.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            <h3 class="why-title">Safe Deals</h3>
+            <p class="why-desc">Shop with confidence knowing your transactions are fully protected.</p>
+        </div>
+    </div>
+</section>
+<!-- ========== FAQ ========== -->
+<!-- ========== FAQ ========== -->
+<section class="faq-section">
+    <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Common Questions</h2>
+        <p class="section-desc">Everything you need to know before your first purchase</p>
+    </div>
+
+    <div class="faq-grid">
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>How does the delivery process work?</span>
+                <div class="faq-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="faq-answer">
+                <p>After payment confirmation, your items are delivered directly to your Roblox account within minutes. Our system is automated for the fastest experience.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Are the items legitimate and safe?</span>
+                <div class="faq-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="faq-answer">
+                <p>Yes, all items are sourced from trusted long-term players. We guarantee the safety of every transaction with our verified escrow system.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>What payment methods do you accept?</span>
+                <div class="faq-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="faq-answer">
+                <p>We accept Visa, Mastercard, PayPal, and other secure payment gateways. All transactions are encrypted end-to-end for your security.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Can I get a refund if I change my mind?</span>
+                <div class="faq-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="faq-answer">
+                <p>Refunds are available before delivery. Once items are transferred to your account, please check our Refund Policy page for detailed eligibility.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Do you offer bulk purchase discounts?</span>
+                <div class="faq-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="faq-answer">
+                <p>Yes! Bulk orders receive special discounts. Contact our support team for a custom quote based on your order size.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Is my Roblox account at risk?</span>
+                <div class="faq-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="faq-answer">
+                <p>Not at all. We never ask for your password. All trades happen safely through the in-game trading system with verified sellers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="footer-logo-main">Hyzen</span>
+                        <div class="footer-logo-bottom">
+                            <span class="footer-logo-line"></span>
+                            <span class="footer-logo-sub">SHOP</span>
+                        </div>
+                    </a>
+                    <p class="footer-desc">Your premium destination for Roblox digital goods. Setting the standard since day one.</p>
+                    
+                    <div class="footer-socials">
+                        <a href="https://instagram.com" target="_blank" class="footer-social" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </a>
+                        <a href="https://snapchat.com" target="_blank" class="footer-social" aria-label="Snapchat">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.166 2c-1.639 0-4.953.888-5.153 4.936-.043.884-.028 1.638-.014 2.245-.048.033-.16.078-.336.078-.281 0-.634-.117-1.021-.34a.98.98 0 0 0-.485-.128.976.976 0 0 0-.947.72c-.11.394.088.83.582 1.086.078.04.187.089.317.145.451.196 1.204.523 1.4 1.006.098.24.056.545-.13.907-.028.055-.68 1.322-1.797 2.135-.618.451-1.489.83-2.164.98-.28.062-.474.32-.442.606.05.42.4.734.882.734.03 0 .058-.002.088-.005.036.108.104.316.192.567.084.24.229.462.464.463.222 0 .5-.077.803-.16.44-.12.988-.27 1.635-.157.35.062.68.244 1.058.451.646.353 1.379.755 2.529.755 1.15 0 1.882-.402 2.529-.755.378-.207.708-.389 1.058-.451.647-.113 1.194.038 1.635.157.303.083.581.16.803.16.235-.001.38-.223.464-.463.088-.251.156-.459.192-.567.03.003.058.005.088.005.482 0 .832-.314.882-.734.032-.286-.162-.544-.442-.606-.675-.15-1.546-.529-2.164-.98-1.117-.813-1.769-2.08-1.797-2.135-.186-.362-.228-.667-.13-.907.196-.483.949-.81 1.4-1.006.13-.056.239-.104.317-.145.494-.256.692-.692.582-1.086a.976.976 0 0 0-.947-.72.98.98 0 0 0-.485.128c-.387.223-.74.34-1.021.34-.176 0-.288-.045-.336-.078.014-.607.029-1.361-.014-2.245C17.119 2.888 13.805 2 12.166 2z"/>
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/962000000000" target="_blank" class="footer-social" aria-label="WhatsApp">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                        </a>
+                        <a href="https://x.com" target="_blank" class="footer-social" aria-label="X">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">Navigate</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">Legal & Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="refund.html">Refund & Return Policy</a></li>
+                        <li><a href="call.html">Call Us</a></li>
+                        
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-newsletter">
+                    <h4 class="footer-title">Stay Updated</h4>
+                    <p class="newsletter-desc">Get exclusive deals and new drops straight to your inbox.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').innerHTML='&#10003;';">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2025 Hyzen Shop. All rights reserved.</p>
+                <div class="footer-payments">
+                    <span>Secure Payments</span>
+                    <div class="payment-icons">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="product -data.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>
