@@ -16,75 +16,68 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">    
     <link rel="stylesheet" href="style.css">
 </head>
-    <!-- بداية الإعلان -->
+<!-- بداية البانر -->
 <style>
-  #adBox {
-    border: none; padding: 12px; border-radius: 14px;
-    width: min(90vw, 420px);
-    background: var(--bg-primary, #111);
+  #adSlider { max-width: 1130px; margin: 0 auto; padding: 110px 15px 0; }
+  #adView { overflow: hidden; border-radius: 16px; direction: ltr; }
+  #adTrack { display: flex; transition: transform .5s ease; }
+  #adTrack a { flex: 0 0 100%; }
+  #adTrack img {
+    display: block; width: 100%;
+    aspect-ratio: 1131 / 386; object-fit: cover;
   }
-  #adBox::backdrop { background: rgba(0, 0, 0, .75); }
-  #adImg {
-    display: block; width: 100%; height: min(65vh, 500px);
-    object-fit: contain;
-  }
-  #adClose {
-    display: block; margin: 0 0 8px auto; cursor: pointer;
-    background: none; border: none; font-size: 26px; line-height: 1;
-    color: var(--text-primary, #fff);
-  }
-  #adDots { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+  #adDots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; direction: ltr; }
   #adDots button {
-    width: 10px; height: 10px; padding: 0; cursor: pointer;
+    width: 24px; height: 24px; padding: 0; cursor: pointer;
     border: none; border-radius: 50%;
-    background: var(--text-primary, #fff); opacity: .3;
+    background: var(--text-primary); opacity: .2;
   }
-  #adDots button.on { opacity: 1; }
+  #adDots button.on { opacity: .85; }
+  #adSlider + .hero { min-height: auto; padding-top: 40px; }
 </style>
 
-<dialog id="adBox">
-  <button id="adClose" aria-label="إغلاق">×</button>
-  <img id="adImg" alt="إعلان">
+<div id="adSlider">
+  <div id="adView">
+    <div id="adTrack">
+      <!-- الصورة الأولى -->
+      <a href="shop.html"><img src="اعلان انستا.png" alt="الإعلان الأول"></a>
+      <!-- الصورة الثانية -->
+      <a href="shop.html"><img src="2.png" alt="الإعلان الثاني"></a>
+    </div>
+  </div>
   <div id="adDots"></div>
-</dialog>
+</div>
 
 <script>
 (function () {
-  // حط أسماء صور الإعلان هون
-  var images = ["اعلان انستا", "2.png"];
-
-  var box = document.getElementById("adBox");
-  var img = document.getElementById("adImg");
+  var track = document.getElementById("adTrack");
   var dots = document.getElementById("adDots");
+  var count = track.children.length;
   var current = 0, timer;
 
   function show(i) {
     current = i;
-    img.src = images[i];
-    Array.prototype.forEach.call(dots.children, function (d, n) {
-      d.className = n === i ? "on" : "";
-    });
+    track.style.transform = "translateX(-" + i * 100 + "%)";
+    for (var n = 0; n < count; n++) {
+      dots.children[n].className = n === i ? "on" : "";
+    }
     clearInterval(timer);
-    timer = setInterval(function () {
-      show((current + 1) % images.length);
-    }, 5000);
+    timer = setInterval(function () { show((current + 1) % count); }, 5000);
   }
 
-  images.forEach(function (_, i) {
-    var d = document.createElement("button");
-    d.setAttribute("aria-label", "صورة " + (i + 1));
-    d.onclick = function () { show(i); };
-    dots.appendChild(d);
-  });
-
-  document.getElementById("adClose").onclick = function () { box.close(); };
-  box.addEventListener("close", function () { clearInterval(timer); });
+  for (var i = 0; i < count; i++) {
+    (function (n) {
+      var d = document.createElement("button");
+      d.setAttribute("aria-label", "الصورة " + (n + 1));
+      d.onclick = function () { show(n); };
+      dots.appendChild(d);
+    })(i);
+  }
 
   show(0);
-  box.showModal();
 })();
 </script>
-<!-- نهاية الإعلان -->
+<!-- نهاية البانر -->
 <body>
 
     <div class="bg-gradient"></div>
