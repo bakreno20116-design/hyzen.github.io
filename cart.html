@@ -461,90 +461,67 @@
     <div class="bg-blur-1"></div>
     <div class="bg-blur-2"></div>
 
-  <!-- بداية الهيدر الجديد -->
-<style>
-  .header .nav-container {
-    display: grid; direction: ltr; gap: 6px;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center; padding: 10px 14px;
-  }
-  #topSearch {
-    grid-column: 1; grid-row: 1; justify-self: start;
-    width: 100%; max-width: 260px; box-sizing: border-box;
-    display: flex; align-items: center; gap: 8px;
-    height: 40px; padding: 0 12px; border-radius: 40px;
-    background: var(--input-bg); border: 1px solid var(--glass-border);
-    color: var(--text-primary); position: relative; z-index: 2;
-  }
-  #topSearch svg { flex: none; }
-  #topSearch input {
-    width: 100%; min-width: 0; border: none; outline: none;
-    background: none; color: inherit; font: inherit; font-size: 14px;
-  }
-  .header .logo { grid-column: 2; grid-row: 1; }
-  .header .nav-actions { grid-column: 3; grid-row: 1; justify-self: end; }
-  #topResults.search-results {
-    position: absolute; top: calc(100% + 8px); left: 0; right: 0;
-    max-width: 420px; max-height: 60vh; overflow-y: auto;
-  }
-  @media (max-width: 480px) {
-    .header .nav-container { padding: 8px; }
-    .header .logo-main { font-size: 23px; }
-    .header .logo-sub { font-size: 8px; letter-spacing: 3px; }
-    .header .logo-line { width: 18px; }
-    .header .icon-btn { width: 36px; height: 36px; }
-    .header .nav-icons-group { gap: 4px; }
-    #topSearch { padding: 0 9px; gap: 5px; }
-    #topSearch input { font-size: 12px; }
-  }
-</style>
-<script>
-(function () {
-  var header = document.querySelector(".header");
-  var nav = header && header.querySelector(".nav-container");
-  if (!nav) return;
+header class="header" id="header">
+    <nav class="nav-container">
+        <div class="search-box-wrapper header-search">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
 
-  var box = document.createElement("label");
-  box.id = "topSearch";
-  box.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="search" placeholder="Search products..." aria-label="Search products" autocomplete="off">';
-  nav.prepend(box);
+        <a href="index.html" class="logo">
+            <span class="logo-main">Hyzen</span>
+            <div class="logo-bottom">
+                <span class="logo-line"></span>
+                <span class="logo-sub">SHOP</span>
+            </div>
+        </a>
 
-  var results = document.createElement("div");
-  results.id = "topResults";
-  results.className = "search-results";
-  header.appendChild(results);
+        <div class="nav-actions">
+            <div class="nav-icons-group">
+                <div class="user-auth-area" id="userAuthArea"></div>
+    <a href="cart.html" class="icon-btn cart-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+    </a>
 
-  var input = box.querySelector("input");
+                <a href="cart.html" class="icon-btn cart-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+    <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+    </button>
 
-  function search() {
-    var q = input.value.toLowerCase().trim();
-    if (q.length < 2 || typeof products === "undefined") {
-      results.classList.remove("active");
-      return;
-    }
-    var found = products.filter(function (p) {
-      return (p.name + " " + p.desc).toLowerCase().indexOf(q) > -1;
-    }).slice(0, 6);
+                <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+</div>
+        </div>
+    </nav>
 
-    results.innerHTML = found.length ? found.map(function (p) {
-      return '<a href="product.html?id=' + p.id + '" class="search-result-item">' +
-        '<span class="search-result-name">' + p.name + '</span>' +
-        '<span class="search-result-price">JD ' + p.priceNew.toFixed(2) + '</span>' +
-        '<img src="' + p.id + '.png" class="search-result-img" alt=""></a>';
-    }).join("") : '<div class="search-no-results">No products found</div>';
-    results.classList.add("active");
-  }
-
-  input.addEventListener("input", search);
-  input.addEventListener("focus", search);
-  document.addEventListener("click", function (e) {
-    if (!box.contains(e.target) && !results.contains(e.target)) {
-      results.classList.remove("active");
-    }
-  });
-})();
-</script>
-<!-- نهاية الهيدر الجديد -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="call.html">Call</a>
+        <a href="about.html">About</a>
+        <a href="cart.html">Cart</a>
+        <a href="signin.html">Sign In</a>
+    </div>
+</header>
 
     <!-- ========== CART PAGE ========== -->
     <section class="cart-page">
