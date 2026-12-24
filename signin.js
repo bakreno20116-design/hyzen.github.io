@@ -24,6 +24,29 @@
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
 </script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCYRUWXwT6oDXkbIIlBPx2ZjmzZytwG7UY",
+    authDomain: "gen-lang-client-0890631549.firebaseapp.com",
+    projectId: "gen-lang-client-0890631549",
+    storageBucket: "gen-lang-client-0890631549.firebasestorage.app",
+    messagingSenderId: "796217300666",
+    appId: "1:796217300666:web:447e949126a7c13c4a5483",
+    measurementId: "G-LFGS80DD0K"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 const ADMIN_CREDENTIALS = {
     email: 'hyzen.admin_x7k9@hyzenshop-secure.com',
     password: 'Hy@Zen#Admin$2025!SecureAccess_X9k7'
