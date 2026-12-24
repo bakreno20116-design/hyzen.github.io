@@ -1,6 +1,29 @@
 // ========================================
 // 🔐 ADMIN CREDENTIALS (Keep Secret!)
 // ========================================
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCYRUWXwT6oDXkbIIlBPx2ZjmzZytwG7UY",
+    authDomain: "gen-lang-client-0890631549.firebaseapp.com",
+    projectId: "gen-lang-client-0890631549",
+    storageBucket: "gen-lang-client-0890631549.firebasestorage.app",
+    messagingSenderId: "796217300666",
+    appId: "1:796217300666:web:447e949126a7c13c4a5483",
+    measurementId: "G-LFGS80DD0K"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 const ADMIN_CREDENTIALS = {
     email: 'hyzen.admin_x7k9@hyzenshop-secure.com',
     password: 'Hy@Zen#Admin$2025!SecureAccess_X9k7'
@@ -98,7 +121,37 @@ function checkPasswordStrength(password) {
     text.classList.add(level);
     text.textContent = texts[score - 1] || 'Too weak';
 }
+const googleBtn =
+  document.getElementById("googleSignInBtn") ||
+  document.querySelector('[data-provider="google"], .google-btn, #google-login');
 
+googleBtn?.addEventListener("click", async () => {
+  if (!auth) {
+    alert("Firebase غير محمّل في الصفحة.");
+    return;
+  }
+
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+
+  try {
+    const result = await auth.signInWithPopup(provider);
+    const user = result.user;
+
+    localStorage.setItem("hyzen_user", JSON.stringify({
+      uid: user.uid,
+      name: user.displayName,
+      email: user.email,
+      photo: user.photoURL,
+      provider: "google"
+    }));
+
+    window.location.href = "index.html";
+  } catch (error) {
+    console.error("Google Sign-In Error:", error.code, error.message);
+    alert("تعذر تسجيل الدخول عبر Google، حاول مرة أخرى.");
+  }
+});
 // ========== EMAIL VALIDATION ==========
 function validateEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
