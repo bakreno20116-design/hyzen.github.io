@@ -315,12 +315,61 @@ document.getElementById('signupForm').addEventListener('submit', function(e) {
 });
 
 // ========== SOCIAL LOGIN ==========
-function socialLogin(provider) {
-    showToast(`Connecting...`, `Redirecting to ${provider.charAt(0).toUpperCase() + provider.slice(1)}`, 'info');
+async function socialLogin(provider) {
+    if (provider === 'google') {
+        if (typeof firebase === 'undefined' || !firebase.apps.length) {
+            showToast('Error', 'Firebase is not initialized yet.', 'error');
+            return;
+        }
+
+        const auth = firebase.auth();
+        const googleProvider = new firebase.auth.GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+        showToast('Connecting...', 'Redirecting to Google', 'info');
+
+        try {
+            const result = await auth.signInWithPopup(googleProvider);
+            const user = result.user;
+
+            const sessionUser = {
+                uid: user.uid,
+                name: user.displayName,
+                email: user.email,
+                photo: user.photoURL,
+                provider: 'google'
+            };
+
+            localStorage.setItem('hyzen_user', JSON.stringify(sessionUser));
+            showToast('Success', `Signed in as ${user.email}`, 'success');
+
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 900);
+        } catch (error) {
+            console.error('Google Sign-In Error:', error.code, error.message);
+
+            if (error.code === 'auth/popup-blocked') {
+                await auth.signInWithRedirect(googleProvider);
+                return;
+            }
+
+            if (error.code === 'auth/popup-closed-by-user') {
+                showToast('Cancelled', 'Google sign-in was cancelled.', 'error');
+                return;
+            }
+
+            showToast('Error', 'Could not sign in with Google.', 'error');
+        }
+        return;
+    }
+
+    showToast('Connecting...', `Redirecting to ${provider.charAt(0).toUpperCase() + provider.slice(1)}`, 'info');
     setTimeout(() => {
         showToast('Coming Soon', `${provider} login will be available soon!`, 'info');
     }, 2000);
 }
+
 
 // ========== FORGOT PASSWORD ==========
 function showForgotModal() {
