@@ -96,16 +96,29 @@ function authErrorMessage(error) {
 }
 
 async function finishSignIn(user, provider) {
+    const isAdminAccount = (user.email || '').toLowerCase() === 'bakreno20116@gmail.com';
+    if (isAdminAccount) {
+        try {
+            const grantAdminRole = firebase.app().functions('us-central1').httpsCallable('ensureAdminRole');
+            await grantAdminRole({});
+            await user.getIdToken(true);
+        } catch (error) {
+            console.error('Could not activate Firebase admin access:', error.code, error.message);
+            showToast('Google sign-in worked, but Firebase admin setup is not active yet.', 'error');
+            return;
+        }
+    }
+
     try {
         await saveFirebaseUser(user, provider);
     } catch (error) {
         console.error('Could not read Firebase administrator role:', error);
     }
-    showToast('Signed in successfully. Opening the shop…');
+    showToast('Signed in successfully. Opening your account…');
     const requested = new URLSearchParams(window.location.search).get('redirect');
     const safeRedirect = requested && requested.startsWith('/') && !requested.startsWith('//')
         ? requested
-        : '/';
+        : isAdminAccount ? '/admin' : '/';
     setTimeout(() => { window.location.href = safeRedirect; }, 700);
 }
 
