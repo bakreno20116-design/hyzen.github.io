@@ -108,7 +108,8 @@
         </button>
         <ul class="select-options" id="selectOptions">
             <li data-value="default" class="active">Default</li>
-            <li data-value="newest">Newest</li>
+            <li data-value="name-az">Name: A to Z</li>
+            <li data-value="name-za">Name: Z to A</li>
             <li data-value="price-low">Price: Low to High</li>
             <li data-value="price-high">Price: High to Low</li>
         </ul>
@@ -394,6 +395,8 @@ if (shopSearchInput && shopSearchResults) {
         if (sortBy === 'newest') sorted.reverse();
         else if (sortBy === 'price-low') sorted.sort(function(a, b) { return a.priceNew - b.priceNew; });
         else if (sortBy === 'price-high') sorted.sort(function(a, b) { return b.priceNew - a.priceNew; });
+        if (sortBy === 'name-az') sorted.sort(function(a, b) { return a.name.localeCompare(b.name); });
+        else if (sortBy === 'name-za') sorted.sort(function(a, b) { return b.name.localeCompare(a.name); });
         renderProducts('allProducts', sorted);
     }
     var urlParams = new URLSearchParams(window.location.search);
