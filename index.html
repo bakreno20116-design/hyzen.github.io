@@ -52,7 +52,12 @@
   #header .icon-btn{width:36px; height:36px;}
 
   /* إخفاء البحث القديم إذا لسا موجود */
-  .hero .search-container{display:none !important;}
+    @media (min-width:768px){
+  #header .search-container{width:240px !important;}
+  #header .search-box{height:42px !important; padding:0 14px !important; gap:8px !important;}
+  #header .search-box svg{flex-basis:16px !important; width:16px !important; height:16px !important;}
+  #header .search-box input{font-size:14px !important;}
+}
 </style>
 <header class="header" id="header">
     <nav class="nav-container">
@@ -184,27 +189,7 @@
 </script>
 <!-- نهاية البانر -->
     <!-- ========== HERO ========== -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Start Shopping</h1>
-            <p class="hero-desc">Digital goods, delivered instantly. Browse the shop and find something worth keeping.</p>
-
-            
-<div class="search-container">
-    <div class="search-box-wrapper">
-        <div class="search-box">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"/>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
-        </div>
-        <div class="search-results" id="searchResults"></div>
-    </div>
-</div>
-
-          
-    </section>
+    
 
     <!-- ========== POPULAR PRODUCTS ========== -->
     <section class="products-section">
