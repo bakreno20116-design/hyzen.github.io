@@ -2768,5 +2768,19 @@ body {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.6; transform: scale(1.3); }
 }
-
+/* منتجين بالصف ع التلفون */
+@media (max-width: 480px) {
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .products-section { padding-left: 10px; padding-right: 10px; }
+  .product-card { padding: 8px; border-radius: 16px; min-width: 0; }
+  .product-image { border-radius: 12px; }
+  .product-badge { top: 6px; right: 6px; font-size: 8px; padding: 3px 7px; }
+  .product-name { font-size: 13px; margin: 8px 0 6px; }
+  .product-desc { display: none; }
+  .product-footer { flex-direction: column; align-items: flex-start; gap: 5px; margin-top: auto; margin-bottom: 8px; }
+  .price-old { font-size: 10px; }
+  .price-new { font-size: 15px; }
+  .product-stock { font-size: 9px; padding: 3px 7px; }
+  .add-cart-btn { padding: 8px; font-size: 11px; border-radius: 10px; }
+}
 
