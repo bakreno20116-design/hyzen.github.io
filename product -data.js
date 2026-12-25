@@ -533,6 +533,20 @@ const products = [
 ];
 
 // ========== RENDER PRODUCTS ==========
+function slugifyProductName(name) {
+    return String(name || '')
+        .toLowerCase()
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/&/g, ' and ')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
+function getProductUrl(product) {
+    return `/product?product=${encodeURIComponent(slugifyProductName(product.name))}`;
+}
+
 function renderProducts(containerId, productsList) {
     const container = document.getElementById(containerId);
     if (!container) return;
@@ -547,7 +561,7 @@ function renderProducts(containerId, productsList) {
     }
 
     container.innerHTML = productsList.map((p, i) => `
-        <a href="product.html?id=${p.id}" 
+        <a href="${getProductUrl(p)}"
            class="product-card"
            style="animation-delay:${i * 0.05}s">
 

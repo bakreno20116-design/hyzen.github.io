@@ -517,7 +517,7 @@
     </div>
 
         <!-- اللوقو (بالنص، وهو كبسة الهوم) -->
-        <a href="index.html" class="logo" aria-label="Home">
+        <a href="/" class="logo" aria-label="Home">
             <span class="logo-main">Hyzen</span>
             <div class="logo-bottom">
                 <span class="logo-line"></span>
@@ -534,7 +534,7 @@
         <!-- سيتم تعبئته بواسطة JavaScript -->
     </div>
 
-    <a href="cart.html" class="icon-btn cart-btn">
+    <a href="/cart" class="icon-btn cart-btn">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="21" r="1" />
@@ -558,11 +558,11 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html">Home</a>
-        <a href="shop.html">Shop</a>
-        <a href="about.html">About</a>
-        <a href="cart.html">Cart</a>
-        <a href="signin.html">Sign In</a>
+        <a href="/">Home</a>
+        <a href="/shop">Shop</a>
+        <a href="/about">About</a>
+        <a href="/cart">Cart</a>
+        <a href="/sign-in">Sign In</a>
     </div>
 </header>
 <!-- ========== CART PAGE ========== -->
@@ -574,9 +574,6 @@
 
         <div id="cartContent"></div>
     </section>
-
-    <!-- Footer Placeholder -->
-    <div id="footer-placeholder"></div>
 
     <script src="product -data.js"></script>
     <script src="admin-data.js"></script>
@@ -596,7 +593,7 @@ document.addEventListener("DOMContentLoaded", function () {
             cartContent.innerHTML = `
                 <div class="empty-cart">
                     <h2 class="empty-title">Your cart is empty</h2>
-                    <a href="shop.html" class="continue-btn">Continue Shopping</a>
+                    <a href="/shop" class="continue-btn">Continue Shopping</a>
                 </div>
             `;
             return;
@@ -664,7 +661,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <span>JOD ${total.toFixed(2)}</span>
                     </div>
 
-                    <button class="checkout-btn" onclick="handleCheckout()">
+                    <button class="checkout-btn" id="checkoutBtn" onclick="handleCheckout()">
                         Proceed to Checkout
                     </button>
                 </div>
@@ -686,7 +683,7 @@ document.addEventListener("DOMContentLoaded", function () {
         
         if (!isLoggedIn) {
             alert('Please sign in first to complete your purchase!');
-            window.location.href = 'signin.html';
+            window.location.href = '/sign-in';
             return;
         }
         
@@ -700,7 +697,7 @@ document.addEventListener("DOMContentLoaded", function () {
         
         if (!userEmail) {
             alert('Error: User email not found. Please login again.');
-            window.location.href = 'signin.html';
+            window.location.href = '/sign-in';
             return;
         }
 
@@ -724,7 +721,7 @@ document.addEventListener("DOMContentLoaded", function () {
             alert('Order placed successfully!\n\nOrder ID: ' + order.id + '\nTotal: JD ' + total.toFixed(2) + '\n\nThank you for your purchase!');
             
             localStorage.removeItem('cart');
-            window.location.href = 'my-orders.html';
+            window.location.href = '/my-account';
         } else {
             alert('Error: Cannot save order. Please make sure admin-data.js is loaded.');
         }
@@ -770,6 +767,9 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     renderCart();
+    if (new URLSearchParams(window.location.search).get('checkout') === '1') {
+        document.getElementById('checkoutBtn')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 });
 </script>
     <!-- ========== FOOTER ========== -->
@@ -777,7 +777,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="footer-container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <a href="index.html" class="footer-logo">
+                    <a href="/" class="footer-logo">
                         <span class="footer-logo-main">Hyzen</span>
                         <div class="footer-logo-bottom">
                             <span class="footer-logo-line"></span>
@@ -825,19 +825,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 <div class="footer-col">
                     <h4 class="footer-title">Navigate</h4>
                     <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="shop.html">Shop</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/shop">Shop</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/cart">Cart</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
                     <h4 class="footer-title">Legal & Support</h4>
                     <ul class="footer-links">
-                        <li><a href="terms.html">Terms of Service</a></li>
-                        <li><a href="refund.html">Refund & Return Policy</a></li>
-                        <li><a href="call.html">Call Us</a></li>
+                        <li><a href="/terms">Terms of Service</a></li>
+                        <li><a href="/refund">Refund & Return Policy</a></li>
+                        <li><a href="/call">Call Us</a></li>
                         
                     </ul>
                 </div>

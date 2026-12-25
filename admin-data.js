@@ -82,10 +82,83 @@ function updateOrderStatus(orderId, status) {
     const orders = getAllOrders();
     const order = orders.find(o => o.id === orderId);
     if (order) {
+        const previousStatus = order.status;
         order.status = status;
         order.updatedAt = new Date().toISOString();
+        if (status === 'completed' && previousStatus !== 'completed') {
+            order.completedAt = order.updatedAt;
+        }
         localStorage.setItem('allOrders', JSON.stringify(orders));
+        if (status === 'completed') {
+            syncUserLoyaltyRewards(order.userEmail);
+        }
     }
+}
+
+const LOYALTY_ORDERS_PER_REWARD = 6;
+
+function syncUserLoyaltyRewards(userEmail) {
+    if (!userEmail) return [];
+
+    const users = getAllUsers();
+    let user = users.find(item => item.email === userEmail);
+    if (!user) {
+        user = {
+            id: Date.now(),
+            email: userEmail,
+            name: localStorage.getItem('userName') || userEmail,
+            registeredAt: new Date().toISOString(),
+            orders: [],
+            totalSpent: 0,
+            orderCount: 0,
+            status: 'active',
+            loyaltyRewards: []
+        };
+        users.push(user);
+    }
+
+    const completedOrders = getAllOrders().filter(order =>
+        order.userEmail === userEmail && order.status === 'completed'
+    );
+    const rewardThreshold = Math.floor(completedOrders.length / LOYALTY_ORDERS_PER_REWARD);
+    const rewards = Array.isArray(user.loyaltyRewards) ? user.loyaltyRewards : [];
+
+    for (let threshold = 1; threshold <= rewardThreshold; threshold += 1) {
+        const completedAtThreshold = threshold * LOYALTY_ORDERS_PER_REWARD;
+        if (rewards.some(reward => reward.completedOrderThreshold === completedAtThreshold)) continue;
+
+        let randomPart;
+        let code;
+        const knownCodes = new Set(users.flatMap(item => (item.loyaltyRewards || []).map(reward => reward.code)));
+        do {
+            randomPart = Math.random().toString(36).slice(2, 8).toUpperCase();
+            code = `HYZEN-${randomPart}`;
+        } while (knownCodes.has(code));
+        rewards.push({
+            code,
+            completedOrderThreshold: completedAtThreshold,
+            issuedAt: new Date().toISOString()
+        });
+    }
+
+    user.loyaltyRewards = rewards;
+    localStorage.setItem('allUsers', JSON.stringify(users));
+    return rewards;
+}
+
+function getUserLoyaltyState(userEmail) {
+    const completedOrders = getAllOrders().filter(order =>
+        order.userEmail === userEmail && order.status === 'completed'
+    ).length;
+    const rewards = syncUserLoyaltyRewards(userEmail);
+    const stampsTowardNextReward = completedOrders % LOYALTY_ORDERS_PER_REWARD;
+
+    return {
+        completedOrders,
+        stampsTowardNextReward,
+        ordersRemaining: LOYALTY_ORDERS_PER_REWARD - stampsTowardNextReward,
+        rewards: [...rewards].sort((a, b) => b.completedOrderThreshold - a.completedOrderThreshold)
+    };
 }
 
 function deleteOrder(orderId) {

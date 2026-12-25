@@ -1,5 +1,6 @@
 // ========== LOAD PRODUCT ==========
 const urlParams = new URLSearchParams(window.location.search);
+const requestedProductSlug = urlParams.get('product');
 const productId = parseInt(urlParams.get('id')) || 1;
 
 // تأكد إن products موجود
@@ -7,7 +8,16 @@ if (typeof products === "undefined") {
     console.error("Products array not loaded!");
 }
 
-const product = products.find(p => p.id === productId) || products[0];
+const productSlugify = name => String(name || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+const product = (requestedProductSlug
+    ? products.find(p => productSlugify(p.name) === requestedProductSlug)
+    : products.find(p => p.id === productId)) || products[0];
 
 if (product) {
 
@@ -73,6 +83,7 @@ if (addBtn) {
 
         localStorage.setItem('cart', JSON.stringify(cart));
         if (typeof updateCartCount === "function") updateCartCount();
+        if (typeof showToast === "function") showToast(product);
 
         const original = this.innerHTML;
         this.classList.add('added');
@@ -100,7 +111,7 @@ if (buyBtn) {
             if (typeof updateCartCount === "function") updateCartCount();
         }
 
-        window.location.href = 'cart.html';
+        window.location.href = '/cart?checkout=1';
     });
 }
 
@@ -108,7 +119,7 @@ if (buyBtn) {
 // ========== RELATED PRODUCTS ==========
 if (typeof renderProducts === "function") {
     const related = products
-        .filter(p => p.id !== productId)
+        .filter(p => p.id !== product.id)
         .slice(0, 4);
 
     renderProducts('relatedProducts', related);

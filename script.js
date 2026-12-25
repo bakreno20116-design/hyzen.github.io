@@ -138,6 +138,78 @@ function updateCartCount() {
 }
 updateCartCount();
 
+let cartToastTimer;
+function showToast(product) {
+    if (!product) return;
+
+    const isArabic = document.documentElement.lang === 'ar';
+    document.querySelector('.cart-toast')?.remove();
+    clearTimeout(cartToastTimer);
+
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const cartItem = cart.find(item => String(item.id) === String(product.id));
+    const toast = document.createElement('aside');
+    toast.className = 'cart-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+
+    const progress = document.createElement('div');
+    progress.className = 'cart-toast-progress';
+    const progressBar = document.createElement('span');
+    progress.appendChild(progressBar);
+
+    const heading = document.createElement('div');
+    heading.className = 'cart-toast-heading';
+    const status = document.createElement('strong');
+    status.textContent = isArabic ? 'تمت الإضافة إلى السلة' : 'Added to your cart';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'cart-toast-close';
+    close.setAttribute('aria-label', isArabic ? 'إغلاق إشعار السلة' : 'Close cart notification');
+    close.textContent = '×';
+    heading.append(status, close);
+
+    const itemRow = document.createElement('div');
+    itemRow.className = 'cart-toast-item';
+    const image = document.createElement('img');
+    image.src = `/${product.id}.png`;
+    image.alt = '';
+    image.onerror = () => { image.src = '/default.png'; };
+    const details = document.createElement('div');
+    details.className = 'cart-toast-details';
+    const name = document.createElement('strong');
+    name.textContent = product.name || 'Product';
+    const description = document.createElement('span');
+    description.textContent = isArabic ? `${cartItem?.quantity || 1} في السلة` : `${cartItem?.quantity || 1} in cart`;
+    details.append(name, description);
+    const price = document.createElement('strong');
+    price.className = 'cart-toast-price';
+    price.textContent = `JOD ${Number(product.priceNew || 0).toFixed(2)}`;
+    itemRow.append(image, details, price);
+
+    const actions = document.createElement('div');
+    actions.className = 'cart-toast-actions';
+    const viewCart = document.createElement('a');
+    viewCart.href = '/cart';
+    viewCart.textContent = isArabic ? 'عرض السلة' : 'View Cart';
+    const checkout = document.createElement('a');
+    checkout.href = '/cart?checkout=1';
+    checkout.textContent = isArabic ? 'إتمام الطلب' : 'Go to Checkout';
+    actions.append(viewCart, checkout);
+
+    toast.append(progress, heading, itemRow, actions);
+    document.body.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('is-visible'));
+
+    const dismiss = () => {
+        toast.classList.remove('is-visible');
+        setTimeout(() => toast.remove(), 220);
+    };
+    close.addEventListener('click', dismiss);
+    cartToastTimer = setTimeout(dismiss, 6500);
+}
+window.showToast = showToast;
+
 // ========== SEARCH (Home page) ==========
 // ========== SEARCH WITH DROPDOWN (Home page) ==========
 const searchInput = document.getElementById('searchInput');
@@ -164,7 +236,7 @@ if (searchInput && searchResults) {
                 searchResults.innerHTML = `<div class="search-no-results">No products found</div>`;
             } else {
                 searchResults.innerHTML = filtered.map(p => `
-                    <a href="product.html?id=${p.id}" class="search-result-item">
+                    <a href="${getProductUrl(p)}" class="search-result-item">
                         <span class="search-result-name">${p.name}</span>
                         <span class="search-result-price">JD ${p.priceNew.toFixed(2)}</span>
                         <img src="${p.id}.png" onerror="this.src='default.png'" class="search-result-img" alt="${p.name}">
@@ -239,7 +311,7 @@ function renderUserAuthArea() {
     if (!isLoggedIn) {
         // Show Sign In button
         authArea.innerHTML = `
-            <a href="signin.html" class="header-signin-btn">
+            <a href="/sign-in" class="header-signin-btn">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
                     <polyline points="10 17 15 12 10 7"/>
@@ -301,7 +373,7 @@ function renderUserAuthArea() {
             </div>
             
             <div class="dropdown-nav">
-                <a href="my-orders.html" class="dropdown-link">
+                <a href="/my-account" class="dropdown-link">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="9" cy="21" r="1"/>
                         <circle cx="20" cy="21" r="1"/>
@@ -310,7 +382,7 @@ function renderUserAuthArea() {
                     <span>My Orders</span>
                 </a>
                 
-                <a href="cart.html" class="dropdown-link">
+                <a href="/cart" class="dropdown-link">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
                         <line x1="3" y1="6" x2="21" y2="6"/>
@@ -320,7 +392,7 @@ function renderUserAuthArea() {
                 </a>
                 
                 ${isAdmin ? `
-                <a href="admin.html" class="dropdown-link" style="color: var(--accent);">
+                <a href="/admin" class="dropdown-link" style="color: var(--accent);">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                     </svg>
@@ -366,7 +438,7 @@ function handleLogout() {
     localStorage.removeItem('userFirstName');
     localStorage.removeItem('userLastName');
     localStorage.removeItem('userRole');
-    window.location.href = 'index.html';
+    window.location.href = '/';
 }
 
 // Initialize on load

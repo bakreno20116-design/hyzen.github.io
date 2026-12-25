@@ -106,7 +106,7 @@ function authErrorMessage(error) {
 async function finishSignIn(user, provider) {
     saveFirebaseUser(user, provider);
     showToast('Signed in successfully. Opening the shop…');
-    setTimeout(() => { window.location.href = 'index.html'; }, 700);
+    setTimeout(() => { window.location.href = '/'; }, 700);
 }
 
 async function socialLogin(provider) {

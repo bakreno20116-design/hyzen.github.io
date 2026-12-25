@@ -2,7 +2,7 @@
 (function() {
     if (localStorage.getItem('isAdmin') !== 'true') {
         alert('⛔ Access Denied!');
-        window.location.href = 'signin.html';
+        window.location.href = '/sign-in';
     }
 })();
 
@@ -788,7 +788,7 @@ function logout() {
     localStorage.removeItem('userEmail');
     localStorage.removeItem('userRole');
     localStorage.removeItem('userName');
-    window.location.href = 'signin.html';
+    window.location.href = '/sign-in';
 }
 
 // ========== CLOSE MODALS ON OVERLAY CLICK ==========
