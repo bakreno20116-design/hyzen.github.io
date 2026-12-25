@@ -121,17 +121,9 @@ async function socialLogin(provider) {
     try {
         const google = new firebase.auth.GoogleAuthProvider();
         google.setCustomParameters({ prompt: 'select_account' });
-        const result = await auth.signInWithPopup(google);
-        await finishSignIn(result.user, 'google');
+        // A same-tab redirect avoids popup blockers and popup resolver hangs.
+        await auth.signInWithRedirect(google);
     } catch (error) {
-        if (error.code === 'auth/popup-blocked') {
-            try {
-                await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
-                return;
-            } catch (redirectError) {
-                error = redirectError;
-            }
-        }
         console.error('Google sign-in failed:', error.code, error.message);
         showToast(authErrorMessage(error), 'error');
     }
