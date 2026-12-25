@@ -306,7 +306,7 @@ function renderUserAuthArea() {
     if (!authArea) return;
     
     const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-    const isAdmin = localStorage.getItem('isAdmin') === 'true';
+    const isAdmin = localStorage.getItem('userRole') === 'admin' && localStorage.getItem('isAdmin') === 'true';
     
     if (!isLoggedIn) {
         // Show Sign In button
@@ -326,9 +326,12 @@ function renderUserAuthArea() {
     // Get user data
     const userName = localStorage.getItem('userName') || 'User';
     const userEmail = localStorage.getItem('userEmail') || '';
-    const firstName = localStorage.getItem('userFirstName') || userName.split(' ')[0];
-    const initial = firstName[0].toUpperCase();
+    const firstName = localStorage.getItem('userFirstName') || userName.split(' ')[0] || 'User';
+    const initial = (firstName[0] || 'U').toUpperCase();
     const displayName = firstName;
+    const safeName = escapeUserText(userName);
+    const safeDisplayName = escapeUserText(displayName);
+    const safeEmail = escapeUserText(userEmail || 'Email unavailable');
     
     // Get user's orders count and total spent
     let orderCount = 0;
@@ -345,8 +348,11 @@ function renderUserAuthArea() {
     // Show User Profile
     authArea.innerHTML = `
         <div class="user-profile-trigger" onclick="toggleUserDropdown(event)">
-            <div class="user-avatar-mini">${initial}</div>
-            <span class="user-name-mini">${displayName}</span>
+            <div class="user-avatar-mini">${escapeUserText(initial)}</div>
+            <span class="user-profile-label">
+                <span class="user-name-mini">${safeDisplayName}</span>
+                <span class="user-email-mini">${safeEmail}</span>
+            </span>
             <svg class="user-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"/>
             </svg>
@@ -354,10 +360,10 @@ function renderUserAuthArea() {
         
         <div class="user-dropdown">
             <div class="dropdown-header">
-                <div class="dropdown-avatar">${initial}</div>
+                <div class="dropdown-avatar">${escapeUserText(initial)}</div>
                 <div class="dropdown-user-info">
-                    <h4 class="dropdown-user-name">${userName}</h4>
-                    <p class="dropdown-user-email">${userEmail}</p>
+                    <h4 class="dropdown-user-name">${safeName}</h4>
+                    <p class="dropdown-user-email">${safeEmail}</p>
                 </div>
             </div>
             
@@ -413,6 +419,12 @@ function renderUserAuthArea() {
     `;
 }
 
+function escapeUserText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[character]));
+}
+
 // Toggle Dropdown
 function toggleUserDropdown(e) {
     e.stopPropagation();
@@ -428,11 +440,38 @@ document.addEventListener('click', function(e) {
     }
 });
 
+function loadAuthScript(src) {
+    return new Promise((resolve, reject) => {
+        if ([...document.scripts].some(script => script.src === new URL(src, location.href).href)) return resolve();
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Could not load ${src}`));
+        document.head.appendChild(script);
+    });
+}
+
+async function getAuthForLogout() {
+    if (!window.getHyzenFirebaseAuth) {
+        await loadAuthScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
+        await loadAuthScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js');
+        await loadAuthScript('/firebase-config.js');
+    }
+    return window.getHyzenFirebaseAuth?.();
+}
+
 // Logout
-function handleLogout() {
+async function handleLogout() {
     if (!confirm('Are you sure you want to logout?')) return;
+    try {
+        const auth = await getAuthForLogout();
+        await auth?.signOut();
+    } catch (error) {
+        console.error('Firebase sign out failed:', error);
+    }
     localStorage.removeItem('isLoggedIn');
     localStorage.removeItem('isAdmin');
+    localStorage.removeItem('hyzen_user');
     localStorage.removeItem('userEmail');
     localStorage.removeItem('userName');
     localStorage.removeItem('userFirstName');

@@ -1,10 +1,61 @@
-// ========== SECURITY CHECK ==========
-(function() {
-    if (localStorage.getItem('isAdmin') !== 'true') {
-        alert('⛔ Access Denied!');
-        window.location.href = '/sign-in';
+// Access is granted only by a Firebase-issued custom admin claim.
+function escapeAdminHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[character]));
+}
+
+function formatAdminMoney(value) {
+    const amount = Number(value);
+    return `JD ${Number.isFinite(amount) ? amount.toFixed(2) : '0.00'}`;
+}
+
+function formatAdminDate(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+        ? 'Date unavailable'
+        : date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function showAdminAccessState(message, signedIn = false) {
+    const label = document.getElementById('adminAccessMessage');
+    const signInLink = document.getElementById('adminSignInLink');
+    if (label) label.textContent = message;
+    if (signInLink) signInLink.hidden = signedIn;
+}
+
+function initializeAdminAccess() {
+    const auth = window.getHyzenFirebaseAuth?.();
+    if (!auth) {
+        showAdminAccessState('Firebase Authentication is unavailable. Admin access stays locked.');
+        return;
     }
-})();
+
+    auth.onAuthStateChanged(async user => {
+        if (!user) {
+            showAdminAccessState('Sign in with an approved Firebase administrator account to continue.');
+            return;
+        }
+
+        try {
+            const token = await user.getIdTokenResult(true);
+            if (token.claims.admin !== true) {
+                showAdminAccessState('This account does not have the Firebase admin role.');
+                return;
+            }
+
+            const email = user.email || 'Verified administrator';
+            document.getElementById('adminMiniName').textContent = user.displayName || 'Admin';
+            document.getElementById('adminMiniEmail').textContent = email;
+            document.getElementById('adminAccountEmail').textContent = email;
+            document.body.classList.add('admin-authorized');
+            loadDashboard();
+        } catch (error) {
+            console.error('Admin role verification failed:', error);
+            showAdminAccessState('Could not verify your Firebase administrator role. Try signing in again.', true);
+        }
+    });
+}
 
 // ========== PAGE SWITCHING ==========
 function switchPage(page) {
@@ -192,10 +243,13 @@ function renderRecentOrders() {
     
     container.innerHTML = orders.map(o => `
         <div class="recent-order-item">
-            <div>${o.id}</div>
-            <div>${o.userName || o.userEmail}</div>
-            <div class="cell-price">JD ${o.total.toFixed(2)}</div>
-            <div><span class="status-badge-t ${o.status}">${o.status}</span></div>
+            <div class="order-id-cell">${escapeAdminHtml(o.id || '—')}</div>
+            <div class="order-customer-cell">
+                <strong>${escapeAdminHtml(o.userName || 'Guest')}</strong>
+                <span>${escapeAdminHtml(o.userEmail || 'No email on order')}</span>
+            </div>
+            <div class="cell-price">${formatAdminMoney(o.total)}</div>
+            <div><span class="status-badge-t ${escapeAdminHtml(o.status || 'pending')}">${escapeAdminHtml(o.status || 'pending')}</span></div>
         </div>
     `).join('');
 }
@@ -394,7 +448,7 @@ let currentOrderFilter = 'all';
 
 function loadOrders() {
     const orders = getAllOrders();
-    let filtered = orders;
+    let filtered = [...orders];
     
     if (currentOrderFilter !== 'all') {
         filtered = orders.filter(o => o.status === currentOrderFilter);
@@ -408,20 +462,25 @@ function loadOrders() {
     }
     
     table.innerHTML = filtered.reverse().map(o => {
-        const date = new Date(o.createdAt).toLocaleDateString('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const orderId = String(o.id || '');
+        const customerName = o.userName || 'Guest';
+        const customerEmail = o.userEmail || 'No email on order';
         return `
             <div class="table-row-data order-row">
-                <div style="font-weight: 600; color: var(--text-primary);">${o.id}</div>
-                <div>${o.userName || o.userEmail}</div>
-                <div>${(o.items || []).length} items</div>
-                <div class="cell-price">JD ${o.total.toFixed(2)}</div>
-                <div>${date}</div>
-                <div><span class="status-badge-t ${o.status}">${o.status}</span></div>
+                <div class="order-id-cell">${escapeAdminHtml(orderId)}</div>
+                <div class="order-customer-cell">
+                    <strong>${escapeAdminHtml(customerName)}</strong>
+                    <a href="mailto:${escapeAdminHtml(customerEmail)}">${escapeAdminHtml(customerEmail)}</a>
+                </div>
+                <div>${Array.isArray(o.items) ? o.items.length : 0} items</div>
+                <div class="cell-price">${formatAdminMoney(o.total)}</div>
+                <div>${escapeAdminHtml(formatAdminDate(o.createdAt))}</div>
+                <div><span class="status-badge-t ${escapeAdminHtml(o.status || 'pending')}">${escapeAdminHtml(o.status || 'pending')}</span></div>
                 <div class="actions-cell">
-                    <button class="action-btn" onclick="viewOrder('${o.id}')" title="View">
+                    <button class="action-btn" onclick="viewOrder('${escapeAdminHtml(orderId)}')" title="View" aria-label="View order ${escapeAdminHtml(orderId)}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                     </button>
-                    <button class="action-btn danger" onclick="removeOrder('${o.id}')" title="Delete">
+                    <button class="action-btn danger" onclick="removeOrder('${escapeAdminHtml(orderId)}')" title="Delete" aria-label="Delete order ${escapeAdminHtml(orderId)}">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
                     </button>
                 </div>
@@ -448,18 +507,18 @@ function viewOrder(orderId) {
         <div style="display: flex; flex-direction: column; gap: 20px;">
             <div>
                 <div style="color: var(--text-muted); font-size: 12px;">Order ID</div>
-                <div style="font-size: 18px; color: var(--text-primary); font-weight: 600;">${order.id}</div>
+                <div style="font-size: 18px; color: var(--text-primary); font-weight: 600;">${escapeAdminHtml(order.id)}</div>
             </div>
             
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                 <div>
                     <div style="color: var(--text-muted); font-size: 12px;">Customer</div>
-                    <div style="color: var(--text-primary);">${order.userName || 'Guest'}</div>
-                    <div style="color: var(--text-muted); font-size: 12px;">${order.userEmail}</div>
+                    <div style="color: var(--text-primary);">${escapeAdminHtml(order.userName || 'Guest')}</div>
+                    <a class="order-email-link" href="mailto:${escapeAdminHtml(order.userEmail || '')}">${escapeAdminHtml(order.userEmail || 'No email on order')}</a>
                 </div>
                 <div>
                     <div style="color: var(--text-muted); font-size: 12px;">Date</div>
-                    <div style="color: var(--text-primary);">${new Date(order.createdAt).toLocaleString()}</div>
+                    <div style="color: var(--text-primary);">${escapeAdminHtml(formatAdminDate(order.createdAt))}</div>
                 </div>
             </div>
             
@@ -467,8 +526,8 @@ function viewOrder(orderId) {
                 <div style="color: var(--text-muted); font-size: 12px; margin-bottom: 8px;">Items</div>
                 ${(order.items || []).map(item => `
                     <div style="display: flex; justify-content: space-between; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 5px;">
-                        <div>${item.name} × ${item.quantity}</div>
-                        <div class="cell-price">JD ${(item.priceNew * item.quantity).toFixed(2)}</div>
+                        <div>${escapeAdminHtml(item.name || 'Product')} × ${Number(item.quantity) || 1}</div>
+                        <div class="cell-price">${formatAdminMoney((Number(item.priceNew) || 0) * (Number(item.quantity) || 1))}</div>
                     </div>
                 `).join('')}
             </div>
@@ -476,15 +535,15 @@ function viewOrder(orderId) {
             <div style="padding: 15px; background: rgba(212, 175, 127, 0.05); border-radius: 10px;">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                     <span>Subtotal:</span>
-                    <span>JD ${(order.subtotal || 0).toFixed(2)}</span>
+                    <span>${formatAdminMoney(order.subtotal)}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                     <span>Tax:</span>
-                    <span>JD ${(order.tax || 0).toFixed(2)}</span>
+                    <span>${formatAdminMoney(order.tax)}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-weight: 700; color: var(--accent); font-size: 18px; margin-top: 10px;">
                     <span>Total:</span>
-                    <span>JD ${order.total.toFixed(2)}</span>
+                    <span>${formatAdminMoney(order.total)}</span>
                 </div>
             </div>
             
@@ -768,7 +827,7 @@ function clearActivity() {
 
 // ========== SETTINGS / DANGER ==========
 function clearAllData() {
-    if (!confirm('⚠️ This will DELETE all users, orders, and reset products! Continue?')) return;
+    if (!confirm('⚠️ This clears user, order, product, and activity data saved in this browser only. Continue?')) return;
     if (!confirm('Are you REALLY sure? This cannot be undone!')) return;
     
     localStorage.removeItem('allUsers');
@@ -788,7 +847,9 @@ function logout() {
     localStorage.removeItem('userEmail');
     localStorage.removeItem('userRole');
     localStorage.removeItem('userName');
-    window.location.href = '/sign-in';
+    const auth = window.getHyzenFirebaseAuth?.();
+    Promise.resolve(auth?.signOut()).catch(error => console.error('Firebase sign out failed:', error))
+        .finally(() => { window.location.href = '/sign-in'; });
 }
 
 // ========== CLOSE MODALS ON OVERLAY CLICK ==========
@@ -811,4 +872,4 @@ function resetTimer() {
 resetTimer();
 
 // ========== INIT ==========
-loadDashboard();
+initializeAdminAccess();

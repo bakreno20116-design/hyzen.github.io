@@ -12,6 +12,16 @@
 
 <body>
 
+    <div id="adminAccessNotice" class="admin-access-notice" role="status" aria-live="polite">
+        <div class="admin-access-card">
+            <div class="admin-access-mark" aria-hidden="true">H</div>
+            <h1>Secure Admin Access</h1>
+            <p id="adminAccessMessage">Checking your Firebase administrator account…</p>
+            <a id="adminSignInLink" href="/sign-in?redirect=%2Fadmin">Sign in with an approved admin account</a>
+            <a class="admin-access-home" href="/">Back to the shop</a>
+        </div>
+    </div>
+
     <div class="bg-gradient"></div>
     <div class="bg-blur-1"></div>
 
@@ -133,7 +143,8 @@
                 <div class="admin-profile-mini">
                     <div class="mini-avatar">A</div>
                     <div>
-                        <div class="mini-name">Admin</div>
+                        <div class="mini-name" id="adminMiniName">Admin</div>
+                        <div class="mini-email" id="adminMiniEmail">Verified admin account</div>
                         <div class="mini-role">Super Admin</div>
                     </div>
                 </div>
@@ -303,8 +314,9 @@
                     </div>
                     <div class="settings-form">
                         <div class="form-row">
-                            <label>Admin Email</label>
-                            <input type="text" value="hyzen.admin_x7k9@hyzenshop-secure.com" readonly>
+                            <label>Signed-in Admin</label>
+                            <div class="admin-account-email" id="adminAccountEmail">Verified Firebase administrator</div>
+                            <small class="admin-security-note">Admin access is checked with a Firebase custom claim. Passwords and account details are not stored in this page.</small>
                         </div>
                         <div class="form-row">
                             <label>Session Timeout</label>
@@ -325,7 +337,7 @@
                         <button class="btn-danger" onclick="clearAllData()">
                             🗑️ Reset All Data
                         </button>
-                        <p class="danger-note">This will delete all users, orders, and reset products</p>
+                        <p class="danger-note">This clears this browser’s local data only. It does not remove Firebase accounts.</p>
                     </div>
                 </div>
             </div>
@@ -433,6 +445,9 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
     <script src="product -data.js"></script>
     <script src="admin-data.js"></script>
     <script src="admin.js"></script>

@@ -1,19 +1,8 @@
 // Firebase Authentication for Hyzen Shop.
-const firebaseConfig = {
-    apiKey: "AIzaSyCYRUWXwT6oDXkbIIlBPx2ZjmzZytwG7UY",
-    authDomain: "gen-lang-client-0890631549.firebaseapp.com",
-    projectId: "gen-lang-client-0890631549",
-    storageBucket: "gen-lang-client-0890631549.firebasestorage.app",
-    messagingSenderId: "796217300666",
-    appId: "1:796217300666:web:447e949126a7c13c4a5483",
-    measurementId: "G-LFGS80DD0K"
-};
-
 let auth;
 try {
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    auth = firebase.auth();
-    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.error);
+    auth = window.getHyzenFirebaseAuth?.();
+    auth?.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.error);
 } catch (error) {
     console.error('Firebase initialization failed:', error);
 }
@@ -64,21 +53,24 @@ function showToast(message, type = 'success') {
     showToast.timeout = setTimeout(() => toast.classList.remove('show'), 4000);
 }
 
-function saveFirebaseUser(user, provider) {
+async function saveFirebaseUser(user, provider) {
     const name = user.displayName || user.email || 'Hyzen customer';
+    const token = await user.getIdTokenResult(true);
+    const isAdmin = token.claims.admin === true;
     const sessionUser = {
         uid: user.uid,
         name,
         email: user.email || '',
         photo: user.photoURL || '',
-        provider
+        provider,
+        isAdmin
     };
     localStorage.setItem('hyzen_user', JSON.stringify(sessionUser));
     localStorage.setItem('isLoggedIn', 'true');
-    localStorage.setItem('isAdmin', 'false');
+    localStorage.setItem('isAdmin', isAdmin ? 'true' : 'false');
     localStorage.setItem('userEmail', user.email || '');
     localStorage.setItem('userName', name);
-    localStorage.setItem('userRole', 'user');
+    localStorage.setItem('userRole', isAdmin ? 'admin' : 'user');
     if (user.displayName) {
         const [firstName, ...lastName] = user.displayName.split(' ');
         localStorage.setItem('userFirstName', firstName || '');
@@ -104,9 +96,17 @@ function authErrorMessage(error) {
 }
 
 async function finishSignIn(user, provider) {
-    saveFirebaseUser(user, provider);
+    try {
+        await saveFirebaseUser(user, provider);
+    } catch (error) {
+        console.error('Could not read Firebase administrator role:', error);
+    }
     showToast('Signed in successfully. Opening the shop…');
-    setTimeout(() => { window.location.href = '/'; }, 700);
+    const requested = new URLSearchParams(window.location.search).get('redirect');
+    const safeRedirect = requested && requested.startsWith('/') && !requested.startsWith('//')
+        ? requested
+        : '/';
+    setTimeout(() => { window.location.href = safeRedirect; }, 700);
 }
 
 async function socialLogin(provider) {
