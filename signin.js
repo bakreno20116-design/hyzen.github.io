@@ -121,10 +121,14 @@ async function socialLogin(provider) {
     try {
         const google = new firebase.auth.GoogleAuthProvider();
         google.setCustomParameters({ prompt: 'select_account' });
-        // A same-tab redirect avoids popup blockers and popup resolver hangs.
-        await auth.signInWithRedirect(google);
+        const result = await auth.signInWithPopup(google);
+        await finishSignIn(result.user, 'google');
     } catch (error) {
         console.error('Google sign-in failed:', error.code, error.message);
+        if (error.code === 'auth/popup-blocked') {
+            showToast('Allow pop-ups for this site, then try Google again.', 'error');
+            return;
+        }
         showToast(authErrorMessage(error), 'error');
     }
 }
