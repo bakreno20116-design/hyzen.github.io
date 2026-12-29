@@ -104,8 +104,6 @@ async function finishSignIn(user, provider) {
             await user.getIdToken(true);
         } catch (error) {
             console.error('Could not activate Firebase admin access:', error.code, error.message);
-            showToast('Google sign-in worked, but Firebase admin setup is not active yet.', 'error');
-            return;
         }
     }
 
