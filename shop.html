@@ -446,6 +446,20 @@ if (currentGame === 'minecraft') {
 }
 </script>
     <script src="lang.js"></script>
+    <style>
+@media (max-width:768px){
+  #header .nav-container{display:flex!important;justify-content:space-between;align-items:center;gap:4px;padding:8px 10px!important}
+  #header .games-center{display:flex!important;position:static;transform:none;gap:2px;padding:3px}
+  #header .game-nav-btn{padding:6px}
+  #header .game-nav-btn span{display:none}
+  #header .nav-icons-group{display:flex!important;gap:4px}
+}
+</style>
+<script>
+  var navBox = document.querySelector('#header .nav-container');
+  var navIcons = document.querySelector('#header .nav-icons-group');
+  if (navBox && navIcons) navBox.appendChild(navIcons);
+</script>
 
 </body>
 </html>
