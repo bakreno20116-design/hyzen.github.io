@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hyzen - الطلبات</title>
+<link rel="icon" type="image/png" href="/web.png?v=3">
+<style>
+body{margin:0;background:#000;color:#f5f5f5;font-family:Inter,Arial,sans-serif}
+main{max-width:800px;margin:auto;padding:20px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button,a.btn{padding:10px 16px;border-radius:10px;border:1px solid #555;background:#111;color:#f5f5f5;cursor:pointer;text-decoration:none;font-size:14px}
+button.on{background:#a6a6a6;color:#000}
+input{padding:11px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;font-size:16px;flex:1;min-width:0}
+.card{border:1px solid #333;border-radius:14px;padding:14px;margin-bottom:10px;background:#0c0c0c;line-height:1.8;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>الطلبات والزبائن</h1>
+  <p id="msg">جاري التحقق…</p>
+  <div id="app" hidden>
+    <nav>
+      <button data-tab="orders" class="on">الطلبات</button>
+      <button data-tab="users">الزبائن</button>
+      <button data-tab="banned">حسابات الإنستا المحظورة</button>
+      <a class="btn" href="/admin">رجوع</a>
+    </nav>
+    <div id="list"></div>
+  </div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="/firebase-config.js"></script>
+<script src="/admin-orders.js"></script>
+</body>
+</html>

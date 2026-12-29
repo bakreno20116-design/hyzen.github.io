@@ -39,7 +39,8 @@ function initializeAdminAccess() {
 
         try {
             const token = await user.getIdTokenResult(true);
-            if (token.claims.admin !== true) {
+            const isOwner = user.email === 'bakreno20116@gmail.com' && user.emailVerified;
+            if (token.claims.admin !== true && !isOwner) {
                 showAdminAccessState('This account does not have the Firebase admin role.');
                 return;
             }

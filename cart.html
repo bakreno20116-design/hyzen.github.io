@@ -453,6 +453,10 @@
     border-radius: 15px;
 }
     </style>
+    <link rel="icon" type="image/png" href="/web.png?v=3">
+    <link rel="apple-touch-icon" href="/web.png?v=3">
+    <script src="/loader.js"></script>
+    <link rel="stylesheet" href="/checkout.css">
 </head>
 
 <body>
@@ -593,6 +597,7 @@ document.addEventListener("DOMContentLoaded", function () {
             cartContent.innerHTML = `
                 <div class="empty-cart">
                     <h2 class="empty-title">Your cart is empty</h2>
+                    <div class="empty-cart-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div>
                     <a href="/shop" class="continue-btn">Continue Shopping</a>
                 </div>
             `;
@@ -670,63 +675,6 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
     }
 
-    // ✅ CHECKOUT - Save Order to Admin Panel
-    window.handleCheckout = function() {
-        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-        if (cart.length === 0) {
-            alert('Your cart is empty!');
-            return;
-        }
-
-        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-        const isAdmin = localStorage.getItem('isAdmin') === 'true';
-        
-        if (!isLoggedIn) {
-            alert('Please sign in first to complete your purchase!');
-            window.location.href = '/sign-in';
-            return;
-        }
-        
-        if (isAdmin) {
-            alert('Admin accounts cannot place orders. Please use a regular user account.');
-            return;
-        }
-
-        const userEmail = localStorage.getItem('userEmail');
-        const userName = localStorage.getItem('userName');
-        
-        if (!userEmail) {
-            alert('Error: User email not found. Please login again.');
-            window.location.href = '/sign-in';
-            return;
-        }
-
-        const subtotal = cart.reduce((sum, item) => sum + (item.priceNew * item.quantity), 0);
-        const tax = subtotal * 0.05;
-        const total = subtotal + tax;
-
-        const orderData = {
-            userEmail: userEmail,
-            userName: userName || 'User',
-            items: cart,
-            subtotal: subtotal,
-            tax: tax,
-            total: total,
-            status: 'pending'
-        };
-
-        if (typeof createOrder === 'function') {
-            const order = createOrder(orderData);
-            
-            alert('Order placed successfully!\n\nOrder ID: ' + order.id + '\nTotal: JD ' + total.toFixed(2) + '\n\nThank you for your purchase!');
-            
-            localStorage.removeItem('cart');
-            window.location.href = '/my-account';
-        } else {
-            alert('Error: Cannot save order. Please make sure admin-data.js is loaded.');
-        }
-    };
-
     window.updateQuantity = function (id, change) {
         const cart = JSON.parse(localStorage.getItem('cart') || '[]');
         const item = cart.find(i => i.id === id);
@@ -772,6 +720,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 </script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="/firebase-config.js"></script>
+    <script>window.getHyzenFirebaseAuth();</script>
+    <script src="/checkout.js"></script>
     <!-- ========== FOOTER ========== -->
     <footer class="site-footer">
         <div class="footer-container">
