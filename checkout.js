@@ -116,7 +116,7 @@
 
   function db() { return firebase.firestore(); }
   var blockedText = function () { return t('This Instagram account cannot place orders.', 'هذا الحساب ما بقدر يطلب.'); };
-  var failText = function () { return t('Something went wrong. Please try again.', 'صار خطأ، جرّب مرة ثانية.'); };
+  var failText = function (e) { return t('Something went wrong. Please try again.', 'صار خطأ، جرّب مرة ثانية.') + (e && e.code ? ' (' + e.code + ')' : ''); };
 
   function next() {
     save();
@@ -130,7 +130,7 @@
         if (box !== mine) return;
         if (doc.exists) return draw(blockedText());
         step = 2; draw();
-      }).catch(function () { if (box === mine) draw(failText()); });
+      }).catch(function (e) { console.error(e); if (box === mine) draw(failText(e)); });
     }
     if (step === 2) { step = 3; return draw(); }
     confirmOrder();
@@ -165,7 +165,7 @@
         '<div class="co-actions"><a class="co-next" href="/my-orders">' + t('My orders', 'طلباتي') + '</a></div></div>';
     }).catch(function (e) {
       console.error(e);
-      if (box === mine) draw(failText());
+      if (box === mine) draw(failText(e));
     });
   }
 })();
