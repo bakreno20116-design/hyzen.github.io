@@ -313,7 +313,7 @@ function loadProducts() {
                 <div>
                     <div style="color: var(--text-primary); font-weight: 600;">${p.name}</div>
                     <div style="font-size: 11px; color: var(--text-muted);">${p.desc || ''}</div>
-                    ${p.bestseller ? '<span style="font-size: 9px; background: rgba(212,175,127,0.15); color: var(--accent); padding: 2px 6px; border-radius: 10px; margin-top: 3px; display: inline-block;">⭐ BESTSELLER</span>' : ''}
+                    ${p.bestseller ? '<span style="font-size: 9px; background: rgba(166, 166, 166,0.15); color: var(--accent); padding: 2px 6px; border-radius: 10px; margin-top: 3px; display: inline-block;">⭐ BESTSELLER</span>' : ''}
                 </div>
                 <div style="font-size: 12px;">${p.category || '-'}</div>
                 <div>
@@ -532,7 +532,7 @@ function viewOrder(orderId) {
                 `).join('')}
             </div>
             
-            <div style="padding: 15px; background: rgba(212, 175, 127, 0.05); border-radius: 10px;">
+            <div style="padding: 15px; background: rgba(166, 166, 166, 0.05); border-radius: 10px;">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                     <span>Subtotal:</span>
                     <span>${formatAdminMoney(order.subtotal)}</span>
@@ -611,7 +611,7 @@ function loadUsers() {
         return `
             <div class="table-row-data user-row">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), rgba(212,175,127,0.7)); color: #1a1a1a; display: flex; align-items: center; justify-content: center; font-weight: 700;">${initial}</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), rgba(166, 166, 166,0.7)); color: #1a1a1a; display: flex; align-items: center; justify-content: center; font-weight: 700;">${initial}</div>
                     <div style="color: var(--text-primary); font-weight: 600;">${u.fullName || u.email}</div>
                 </div>
                 <div>${u.email}</div>
