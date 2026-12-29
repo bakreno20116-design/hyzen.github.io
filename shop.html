@@ -446,11 +446,12 @@ if (currentGame === 'minecraft') {
 }
 </script>
     <script src="lang.js"></script>
-    <style>
+<style>
 @media (max-width:768px){
   #header .nav-container{display:flex!important;justify-content:space-between;align-items:center;gap:4px;padding:8px 10px!important}
-  #header .games-center{display:flex!important;position:static;transform:none;gap:2px;padding:3px}
-  #header .game-nav-btn{padding:6px}
+  #header .games-center{display:flex!important;position:static;transform:none;gap:6px;padding:4px}
+  #header .game-nav-btn{padding:6px 9px}
+  #header .game-icon-img{width:clamp(22px,7.5vw,30px);height:clamp(22px,7.5vw,30px)}
   #header .game-nav-btn span{display:none}
   #header .nav-icons-group{display:flex!important;gap:4px}
 }
