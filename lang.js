@@ -266,7 +266,7 @@ Notify Me=خبروني
     return null;
   }
   function text(n) {
-    if (n.parentElement && n.parentElement.closest('script,style,#langToggle')) return;
+    if (n.parentElement && n.parentElement.closest('script,style,#langToggle,#modeToggle')) return;
     var a = tr(n.nodeValue);
     if (a) n.nodeValue = ' ' + a + ' ';
   }
@@ -281,6 +281,14 @@ Notify Me=خبروني
     });
   }
 
+  // تطبيق الوضع المحفوظ
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}
+
+  // حتى الأرقام فوق السلة وكلمة NEW تضل مقروءة بالوضع الصباحي
+  var lightFix = document.createElement('style');
+  lightFix.textContent = ':root[data-theme="light"] .cart-count,:root[data-theme="light"] .product-badge{color:#fff}';
+  document.head.appendChild(lightFix);
+
   function addToggle() {
     document.querySelectorAll('.mobile-menu').forEach(function (menu) {
       if (menu.querySelector('#langToggle')) return;
@@ -294,7 +302,38 @@ Notify Me=خبروني
         location.reload();
       };
       // مكانه بعد الهوم مباشرة
-      menu.insertBefore(b, menu.children[1] || null);
+      // أول القائمة زر الوضع، وبعده اللغة
+      var m = document.createElement('a');
+      m.href = '#';
+      m.id = 'modeToggle';
+      m.setAttribute('role', 'switch');
+      m.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px';
+      var label = document.createElement('span');
+      var track = document.createElement('span');
+      var knob = document.createElement('span');
+      track.dir = 'ltr';
+      track.style.cssText = 'display:block;width:40px;height:22px;border-radius:20px;position:relative;flex:none';
+      knob.style.cssText = 'display:block;width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:2px;transition:left .2s';
+      track.appendChild(knob);
+      m.append(label, track);
+      function paint() {
+        var on = document.documentElement.getAttribute('data-theme') === 'light';
+        label.textContent = on ? (lang === 'ar' ? '☀️ صباحي' : '☀️ Sunny') : (lang === 'ar' ? '🌙 ليلي' : '🌙 Night');
+        track.style.background = on ? '#4a4a4a' : '#555';
+        knob.style.left = on ? '20px' : '2px';
+        m.setAttribute('aria-checked', on);
+      }
+      m.onclick = function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (err) {}
+        paint();
+      };
+      paint();
+      menu.insertBefore(m, menu.firstChild);
+      menu.insertBefore(b, m.nextSibling);
     });
   }
 
