@@ -568,7 +568,7 @@ function renderProducts(containerId, productsList) {
             ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
 
             <div class="product-image">
-                <img src="${p.id}.png" alt="${p.name}">
+                <img src="${productImage(p)}" alt="${p.name}">
             </div>
 
             <div class="product-info">
@@ -603,6 +603,8 @@ function renderProducts(containerId, productsList) {
 // ========================================
 // ✅ SYNC WITH ADMIN EDITS (Method 2)
 // ========================================
+// نسخة من المنتجات الأصلية قبل أي تعديل
+var PRISTINE_PRODUCTS = JSON.parse(JSON.stringify(products));
 (function() {
     const editedProducts = localStorage.getItem('editedProducts');
     if (editedProducts) {

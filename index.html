@@ -26,6 +26,53 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="675">
     <meta name="twitter:card" content="summary_large_image">
+<style>
+.categories-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;max-width:960px;margin-left:auto;margin-right:auto}
+.category-card .category-image{aspect-ratio:4/3;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;overflow:visible}
+.category-card .category-image::after{display:none}
+.category-card .category-image img{object-fit:contain;transform:none!important}
+.category-card .category-image .for-light,:root[data-theme="light"] .category-card .category-image .for-dark{display:none}
+:root[data-theme="light"] .category-card .category-image .for-light{display:block}
+.category-card.featured .category-image{filter:drop-shadow(0 0 10px rgba(166,166,166,.7))}
+@media (max-width:600px){.categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+</style>
+<style>
+.group-title{max-width:1200px;margin:36px auto 16px;text-align:center;font-size:26px;color:var(--text-primary)}
+.categories-grid{max-width:1200px!important;gap:28px!important}
+@media (max-width:600px){.categories-grid{gap:10px!important}.group-title{font-size:20px}}
+</style>
+<style id="catStyle">
+.group-banner{max-width:900px;margin:40px auto 20px}
+.group-banner img{display:block;width:100%;height:auto}
+.group-banner .for-light,:root[data-theme="light"] .group-banner .for-dark{display:none}
+:root[data-theme="light"] .group-banner .for-light{display:block}
+.category-card .category-image{position:relative;overflow:hidden!important}
+.category-card .category-image::after{content:""!important;display:block!important;position:absolute;inset:0;opacity:1!important;pointer-events:none;
+  background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,.22) 30% 55%,rgba(255,255,255,.12) 55% 65%,transparent 65%)!important;
+  background-size:300% 300%!important;background-position:100% 100%!important;background-repeat:no-repeat!important}
+.category-card:hover .category-image::after,.category-card.shine .category-image::after{animation:catShine .7s ease-out}
+@keyframes catShine{from{background-position:100% 100%}to{background-position:0 0}}
+</style>
+<style>
+.group-banner{width:100vw;max-width:none;margin:26px 0 14px;margin-inline:calc(50% - 50vw)}
+.categories-grid{direction:rtl}
+.go-shop{display:inline-block;padding:14px 38px;border-radius:40px;background:var(--accent);color:var(--bg-primary);font-weight:700;text-decoration:none}
+body{overflow-x:hidden}
+</style>
+<style>
+@media (min-width:769px){.group-banner{width:auto;max-width:1120px;margin:40px auto 20px}.home-categories .categories-grid,.categories-grid{max-width:1120px!important;gap:28px!important}}
+</style>
+    <script src="/loader.js"></script>
+<style>
+.category-card .category-image::after{inset:-100%!important;background:linear-gradient(to bottom left,transparent 36%,rgba(255,255,255,.26) 36% 52%,rgba(255,255,255,.14) 52% 66%,transparent 66%)!important;
+  background-size:100% 100%!important;background-position:0 0!important;transform:translate(34%,-34%)}
+.category-card:hover .category-image::after,.category-card.shine .category-image::after{animation:catSweep .65s linear!important}
+@keyframes catSweep{from{transform:translate(28%,-28%)}to{transform:translate(-28%,28%)}}
+.kb-glow{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,255,255,.35)) saturate(1.6)}
+.kb-glow i{position:absolute;inset:0;background:linear-gradient(90deg,#ff004c,#ff9a00,#f6ff00,#00ff6a,#00d4ff,#7a00ff,#ff004c);background-size:300% 100%;
+  -webkit-mask:url(images/categories/keyboard-mask.png) center/contain no-repeat;mask:url(images/categories/keyboard-mask.png) center/contain no-repeat;animation:kbRgb 3s linear infinite}
+@keyframes kbRgb{from{background-position:0 0}to{background-position:150% 0}}
+</style>
 </head>
 <body>
 
@@ -137,6 +184,8 @@
         <a href="/sign-in">Sign In</a>
     </div>
 </header>
+
+    
 <!-- بداية البانر -->
 <style>
   #adSlider { max-width: 1130px; margin: 0 auto; padding: 110px 15px 0; }
@@ -203,15 +252,29 @@
     
 
     <!-- ========== POPULAR PRODUCTS ========== -->
-    <section class="products-section">
-        <div class="section-header">
-            <span class="section-tag">Trending Now</span>
-            <h2 class="section-title">Most Popular</h2>
-            <p class="section-desc">Discover what everyone's buying right now</p>
+    
+<!-- ========== WHY CHOOSE US ========== -->
+<!-- ========== WHY CHOOSE US ========== -->
+<section class="home-categories" style="padding:10px 16px">
+        <h3 class="group-banner"><img class="for-dark" src="images/categories/banner-services.webp" alt="Digital Services | خدمات رقمية"><img class="for-light" src="images/categories/banner-services-light.webp" alt="Digital Services | خدمات رقمية"></h3>
+        <div class="categories-grid">
+            <a href="shop.html?cat=robux" class="category-card" data-category="robux" aria-label="Robux | روبوكس"><div class="category-image"><img class="for-dark" src="images/categories/robux.webp" alt="Robux | روبوكس"><img class="for-light" src="images/categories/robux-light.webp" alt="Robux | روبوكس"></div></a>
+            <a href="shop.html?cat=discord-nitro" class="category-card" data-category="discord-nitro" aria-label="Discord Nitro | نيترو دسكورد"><div class="category-image"><img class="for-dark" src="images/categories/discord-nitro.webp" alt="Discord Nitro | نيترو دسكورد"><img class="for-light" src="images/categories/discord-nitro-light.webp" alt="Discord Nitro | نيترو دسكورد"></div></a>
+            <a href="shop.html?cat=steam-games" class="category-card" data-category="steam-games" aria-label="Steam Games | ألعاب ستيم"><div class="category-image"><img class="for-dark" src="images/categories/steam-games.webp" alt="Steam Games | ألعاب ستيم"><img class="for-light" src="images/categories/steam-games-light.webp" alt="Steam Games | ألعاب ستيم"></div></a>
+            <a href="shop.html?cat=computer-accessories" class="category-card" data-category="computer-accessories" aria-label="Computer Accessories | معدات الكمبيوتر"><div class="category-image"><img class="for-dark" src="images/categories/computer-accessories.webp" alt="Computer Accessories | معدات الكمبيوتر"><img class="for-light" src="images/categories/computer-accessories-light.webp" alt="Computer Accessories | معدات الكمبيوتر"><span class="kb-glow" aria-hidden="true"><i></i></span></div></a>
         </div>
-
-        <div class="products-grid" id="popularProducts"></div>
-
+        <h3 class="group-banner"><img class="for-dark" src="images/categories/banner-accounts.webp" alt="Accounts | حسابات"><img class="for-light" src="images/categories/banner-accounts-light.webp" alt="Accounts | حسابات"></h3>
+        <div class="categories-grid">
+            <a href="shop.html?cat=roblox-accounts" class="category-card" data-category="roblox-accounts" aria-label="Roblox Accounts | حسابات روبلوكس"><div class="category-image"><img class="for-dark" src="images/categories/roblox-accounts.webp" alt="Roblox Accounts | حسابات روبلوكس"><img class="for-light" src="images/categories/roblox-accounts-light.webp" alt="Roblox Accounts | حسابات روبلوكس"></div></a>
+            <a href="shop.html?cat=steam-accounts" class="category-card" data-category="steam-accounts" aria-label="Steam Accounts | حسابات ستيم"><div class="category-image"><img class="for-dark" src="images/categories/steam-accounts.webp" alt="Steam Accounts | حسابات ستيم"><img class="for-light" src="images/categories/steam-accounts-light.webp" alt="Steam Accounts | حسابات ستيم"></div></a>
+        </div>
+        <h3 class="group-banner"><img class="for-dark" src="images/categories/banner-roblox.webp" alt="Roblox | روبلوكس"><img class="for-light" src="images/categories/banner-roblox-light.webp" alt="Roblox | روبلوكس"></h3>
+        <div class="categories-grid">
+            <a href="shop.html?cat=steal-a-brainrot" class="category-card" data-category="steal-a-brainrot" aria-label="Steal a Brainrot | ماب السرقة"><div class="category-image"><img class="for-dark" src="images/categories/steal-a-brainrot.webp" alt="Steal a Brainrot | ماب السرقة"><img class="for-light" src="images/categories/steal-a-brainrot-light.webp" alt="Steal a Brainrot | ماب السرقة"></div></a>
+            <a href="shop.html?cat=grow-a-garden" class="category-card" data-category="grow-a-garden" aria-label="Grow a Garden | ماب المزرعة"><div class="category-image"><img class="for-dark" src="images/categories/grow-a-garden.webp" alt="Grow a Garden | ماب المزرعة"><img class="for-light" src="images/categories/grow-a-garden-light.webp" alt="Grow a Garden | ماب المزرعة"></div></a>
+            <a href="shop.html?cat=speed-keyboard-escape" class="category-card" data-category="speed-keyboard-escape" aria-label="Speed Keyboard Escape | ماب الكيبورد"><div class="category-image"><img class="for-dark" src="images/categories/speed-keyboard-escape.webp" alt="Speed Keyboard Escape | ماب الكيبورد"><img class="for-light" src="images/categories/speed-keyboard-escape-light.webp" alt="Speed Keyboard Escape | ماب الكيبورد"></div></a>
+            <a href="shop.html?cat=brookhaven" class="category-card" data-category="brookhaven" aria-label="Brookhaven RP | ماب بروكهافن"><div class="category-image"><img class="for-dark" src="images/categories/brookhaven.webp" alt="Brookhaven RP | ماب بروكهافن"><img class="for-light" src="images/categories/brookhaven-light.webp" alt="Brookhaven RP | ماب بروكهافن"></div></a>
+        </div>
         <div class="shop-btn-wrap">
     <a href="/shop" class="premium-btn">
         <svg class="premium-btn-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -240,8 +303,7 @@
     </a>
 </div>
     </section>
-<!-- ========== WHY CHOOSE US ========== -->
-<!-- ========== WHY CHOOSE US ========== -->
+
 <section class="why-section">
     <div class="section-header">
         <span class="section-tag">Why Us</span>
@@ -475,8 +537,16 @@
     </footer>
 
     <script src="product -data.js"></script>
+<script src="catalog.js"></script>
     <script src="script.js"></script>
     <script src="lang.js"></script>
     
+<script>
+  document.querySelectorAll('.category-card').forEach(function (c) {
+    c.addEventListener('touchstart', function () {
+      c.classList.remove('shine'); void c.offsetWidth; c.classList.add('shine');
+    }, { passive: true });
+  });
+</script>
 </body>
 </html>

@@ -18,6 +18,56 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="675">
     <meta name="twitter:card" content="summary_large_image">
+<style>
+.categories-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;max-width:960px;margin-left:auto;margin-right:auto}
+.category-card .category-image{aspect-ratio:4/3;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;overflow:visible}
+.category-card .category-image::after{display:none}
+.category-card .category-image img{object-fit:contain;transform:none!important}
+.category-card .category-image .for-light,:root[data-theme="light"] .category-card .category-image .for-dark{display:none}
+:root[data-theme="light"] .category-card .category-image .for-light{display:block}
+.category-card.featured .category-image{filter:drop-shadow(0 0 10px rgba(166,166,166,.7))}
+@media (max-width:600px){.categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+</style>
+<style>
+.group-title{max-width:1200px;margin:36px auto 16px;text-align:center;font-size:26px;color:var(--text-primary)}
+.categories-grid{max-width:1200px!important;gap:28px!important}
+@media (max-width:600px){.categories-grid{gap:10px!important}.group-title{font-size:20px}}
+</style>
+<style id="catStyle">
+.group-banner{max-width:900px;margin:40px auto 20px}
+.group-banner img{display:block;width:100%;height:auto}
+.group-banner .for-light,:root[data-theme="light"] .group-banner .for-dark{display:none}
+:root[data-theme="light"] .group-banner .for-light{display:block}
+.category-card .category-image{position:relative;overflow:hidden!important}
+.category-card .category-image::after{content:""!important;display:block!important;position:absolute;inset:0;opacity:1!important;pointer-events:none;
+  background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,.22) 30% 55%,rgba(255,255,255,.12) 55% 65%,transparent 65%)!important;
+  background-size:300% 300%!important;background-position:100% 100%!important;background-repeat:no-repeat!important}
+.category-card:hover .category-image::after,.category-card.shine .category-image::after{animation:catShine .7s ease-out}
+@keyframes catShine{from{background-position:100% 100%}to{background-position:0 0}}
+</style>
+<style>.categories-section{display:none!important}</style>
+<style>html:not(.in-cat) .products-section .section-header{display:none}</style>
+    <script src="/loader.js"></script>
+<style>
+html.in-cat .products-section .section-header{display:none}
+.soon-card{max-width:440px;margin:20px auto 70px;width:calc(100% - 32px);box-sizing:border-box;text-align:center;padding:30px 24px;border-radius:28px;border:1px solid var(--glass-border);background:var(--glass-bg)}
+.soon-card img{width:240px;max-width:100%}
+.soon-card .for-light,:root[data-theme="light"] .soon-card .for-dark{display:none}
+:root[data-theme="light"] .soon-card .for-light{display:inline}
+.soon-card span{display:block;font-size:30px;font-weight:700;color:var(--text-primary);margin:8px 0}
+.soon-card p{color:var(--text-secondary);line-height:1.7}
+.soon-card a{display:inline-block;margin-top:8px;padding:12px 26px;border-radius:30px;background:var(--accent);color:var(--bg-primary);font-weight:700;text-decoration:none}
+</style>
+<style>
+.category-card .category-image::after{inset:-100%!important;background:linear-gradient(to bottom left,transparent 36%,rgba(255,255,255,.26) 36% 52%,rgba(255,255,255,.14) 52% 66%,transparent 66%)!important;
+  background-size:100% 100%!important;background-position:0 0!important;transform:translate(34%,-34%)}
+.category-card:hover .category-image::after,.category-card.shine .category-image::after{animation:catSweep .65s linear!important}
+@keyframes catSweep{from{transform:translate(28%,-28%)}to{transform:translate(-28%,28%)}}
+.kb-glow{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,255,255,.35)) saturate(1.6)}
+.kb-glow i{position:absolute;inset:0;background:linear-gradient(90deg,#ff004c,#ff9a00,#f6ff00,#00ff6a,#00d4ff,#7a00ff,#ff004c);background-size:300% 100%;
+  -webkit-mask:url(images/categories/keyboard-mask.png) center/contain no-repeat;mask:url(images/categories/keyboard-mask.png) center/contain no-repeat;animation:kbRgb 3s linear infinite}
+@keyframes kbRgb{from{background-position:0 0}to{background-position:150% 0}}
+</style>
 </head>
 
 <body>
@@ -28,10 +78,62 @@
 
     <!-- ========== HEADER ========== -->
 <!-- ========== HEADER ========== -->
+<style>
+  #header .nav-container{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;
+    align-items:center !important;
+    gap:6px !important;
+    direction:ltr !important;
+    position:relative !important;
+    box-sizing:border-box !important;
+    padding-left:11px !important; padding-right:11px !important;
+  }
+  /* الترتيب: بحث | لوقو | أيقونات */
+  #header .nav-container > *{grid-row:1 !important; position:static !important; transform:none !important; margin:0 !important;}
+  #header .search-container{grid-column:1 !important; justify-self:start !important; display:block !important; width:130px !important; max-width:100% !important; padding:0 !important;}
+  #header .logo{grid-column:2 !important; justify-self:center !important;}
+  #header .nav-actions{grid-column:3 !important; justify-self:end !important;}
+
+  #header .search-box-wrapper{position:static !important; width:100% !important; max-width:none !important; margin:0 !important;}
+  #header .search-box{display:flex !important; align-items:center !important; gap:6px !important; width:100% !important; height:34px !important; min-height:0 !important; margin:0 !important; padding:0 10px !important; box-sizing:border-box !important; border-radius:999px !important;}
+  #header .search-box svg{position:static !important; flex:0 0 13px !important; width:13px !important; height:13px !important;}
+  #header .search-box input{flex:1 !important; width:100% !important; min-width:0 !important; padding:0 !important; font-size:10.5px !important;}
+  #header .search-results{position:absolute !important; top:100% !important; left:8px !important; right:auto !important; width:min(380px,calc(100% - 16px)) !important; max-height:60vh; overflow-y:auto; z-index:1000;}
+
+  #header .nav-icons-group{display:flex !important; align-items:center !important; gap:5px !important;}
+  #header .icon-btn{width:36px; height:36px;}
+
+  /* إخفاء البحث القديم إذا لسا موجود */
+    @media (min-width:768px){
+  #header .search-container{width:240px !important;}
+  #header .search-box{height:42px !important; padding:0 14px !important; gap:8px !important;}
+  #header .search-box svg{flex-basis:16px !important; width:16px !important; height:16px !important;}
+  #header .search-box input{font-size:14px !important;}
+}
+    @media (min-width:768px){
+  #header .nav-container > .search-container{margin-left:16px !important;}
+}
+</style>
 <header class="header" id="header">
     <nav class="nav-container">
-        <!-- Logo يسار -->
-        <a href="/" class="logo">
+
+        <!-- البحث (يسار) -->
+        <div class="search-container">
+        <div class="search-box-wrapper">
+            <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search products..." aria-label="Search products" autocomplete="off">
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+        <!-- اللوقو (بالنص، وهو كبسة الهوم) -->
+        <a href="/" class="logo" aria-label="Home">
             <span class="logo-main">Hyzen</span>
             <div class="logo-bottom">
                 <span class="logo-line"></span>
@@ -39,53 +141,44 @@
             </div>
         </a>
 
-        <!-- Games في النص -->
-        <div class="games-center">
-            <a href="/shop" class="game-nav-btn ">
-    <img src="images.jpg" alt="Roblox" class="game-icon-img">
-    <span>Roblox</span>
-</a>
+        <!-- أيقونات -->
+        <div class="nav-actions">
+           <div class="nav-icons-group">
 
-            <a href="/minecraft" class="game-nav-btn">
-    <img src="ماينكرفات-removebg-preview.png" alt="Minecraft" class="game-icon-img">
-    <span>Minecraft</span>
-</a>
-
-        <!-- Icons يمين -->
-        <div class="nav-icons-group">
-
-    <!-- ✅ Sign In / User Profile -->
+    <!-- ✅ Sign In / User Profile (Auto-detect) -->
     <div class="user-auth-area" id="userAuthArea">
         <!-- سيتم تعبئته بواسطة JavaScript -->
     </div>
 
     <a href="/cart" class="icon-btn cart-btn">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"/>
-            <circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
         </svg>
         <span class="cart-count" id="cartCount">0</span>
     </a>
-    
+
     <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
         </svg>
     </button>
+
 </div>
+        </div>
     </nav>
 
-    <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
         <a href="/">Home</a>
-        <a href="/shop">Roblox</a>
-        <a href="/minecraft">Minecraft</a>
-        <a href="/call">Call</a>
+        <a href="/shop">Shop</a>
         <a href="/about">About</a>
         <a href="/cart">Cart</a>
+        <a href="/sign-in">Sign In</a>
     </div>
 </header>
     <!-- ========== SHOP HEADER ========== -->
@@ -133,42 +226,24 @@
             <p class="section-desc">Pick a game and explore its digital treasures</p>
         </div>
 
+        <h3 class="group-banner"><img class="for-dark" src="images/categories/banner-services.webp" alt="Digital Services | خدمات رقمية"><img class="for-light" src="images/categories/banner-services-light.webp" alt="Digital Services | خدمات رقمية"></h3>
         <div class="categories-grid">
-            <a href="#pet-simulator-99" class="category-card" data-category="pet-simulator-99">
-                <div class="category-image">
-                    <img src="images/categories/pet-simulator-99.jpg" alt="Pet Simulator 99">
-                </div>
-                <h3 class="category-name">Pet Simulator 99</h3>
-            </a>
-            
-
-            <a href="#grow-a-garden" class="category-card" data-category="grow-a-garden">
-                <div class="category-image">
-                    <img src="images/categories/grow-a-garden.jpg" alt="Grow a Garden">
-                </div>
-                <h3 class="category-name">Grow a Garden</h3>
-            </a>
-
-            <a href="#kick-a-lucky-block" class="category-card" data-category="kick-a-lucky-block">
-                <div class="category-image">
-                    <img src="images/categories/kick-a-lucky-block.jpg" alt="Kick a Lucky Block">
-                </div>
-                <h3 class="category-name">Kick a Lucky Block</h3>
-            </a>
-
-            <a href="#grow-a-garden-2" class="category-card" data-category="grow-a-garden-2">
-                <div class="category-image">
-                    <img src="images/categories/grow-a-garden-2.jpg" alt="Grow a Garden 2">
-                </div>
-                <h3 class="category-name">Grow a Garden 2</h3>
-            </a>
-
-            <a href="#steal-a-brainrot" class="category-card featured" data-category="steal-a-brainrot">
-                <div class="category-image">
-                    <img src="images/categories/steal-a-brainrot.jpg" alt="Steal a Brainrot">
-                </div>
-                <h3 class="category-name">Steal a Brainrot</h3>
-            </a>
+            <a href="shop.html?cat=robux" class="category-card" data-category="robux" aria-label="Robux | روبوكس"><div class="category-image"><img class="for-dark" src="images/categories/robux.webp" alt="Robux | روبوكس"><img class="for-light" src="images/categories/robux-light.webp" alt="Robux | روبوكس"></div></a>
+            <a href="shop.html?cat=discord-nitro" class="category-card" data-category="discord-nitro" aria-label="Discord Nitro | نيترو دسكورد"><div class="category-image"><img class="for-dark" src="images/categories/discord-nitro.webp" alt="Discord Nitro | نيترو دسكورد"><img class="for-light" src="images/categories/discord-nitro-light.webp" alt="Discord Nitro | نيترو دسكورد"></div></a>
+            <a href="shop.html?cat=steam-games" class="category-card" data-category="steam-games" aria-label="Steam Games | ألعاب ستيم"><div class="category-image"><img class="for-dark" src="images/categories/steam-games.webp" alt="Steam Games | ألعاب ستيم"><img class="for-light" src="images/categories/steam-games-light.webp" alt="Steam Games | ألعاب ستيم"></div></a>
+            <a href="shop.html?cat=computer-accessories" class="category-card" data-category="computer-accessories" aria-label="Computer Accessories | معدات الكمبيوتر"><div class="category-image"><img class="for-dark" src="images/categories/computer-accessories.webp" alt="Computer Accessories | معدات الكمبيوتر"><img class="for-light" src="images/categories/computer-accessories-light.webp" alt="Computer Accessories | معدات الكمبيوتر"><span class="kb-glow" aria-hidden="true"><i></i></span></div></a>
+        </div>
+        <h3 class="group-banner"><img class="for-dark" src="images/categories/banner-accounts.webp" alt="Accounts | حسابات"><img class="for-light" src="images/categories/banner-accounts-light.webp" alt="Accounts | حسابات"></h3>
+        <div class="categories-grid">
+            <a href="shop.html?cat=roblox-accounts" class="category-card" data-category="roblox-accounts" aria-label="Roblox Accounts | حسابات روبلوكس"><div class="category-image"><img class="for-dark" src="images/categories/roblox-accounts.webp" alt="Roblox Accounts | حسابات روبلوكس"><img class="for-light" src="images/categories/roblox-accounts-light.webp" alt="Roblox Accounts | حسابات روبلوكس"></div></a>
+            <a href="shop.html?cat=steam-accounts" class="category-card" data-category="steam-accounts" aria-label="Steam Accounts | حسابات ستيم"><div class="category-image"><img class="for-dark" src="images/categories/steam-accounts.webp" alt="Steam Accounts | حسابات ستيم"><img class="for-light" src="images/categories/steam-accounts-light.webp" alt="Steam Accounts | حسابات ستيم"></div></a>
+        </div>
+        <h3 class="group-banner"><img class="for-dark" src="images/categories/banner-roblox.webp" alt="Roblox | روبلوكس"><img class="for-light" src="images/categories/banner-roblox-light.webp" alt="Roblox | روبلوكس"></h3>
+        <div class="categories-grid">
+            <a href="shop.html?cat=steal-a-brainrot" class="category-card" data-category="steal-a-brainrot" aria-label="Steal a Brainrot | ماب السرقة"><div class="category-image"><img class="for-dark" src="images/categories/steal-a-brainrot.webp" alt="Steal a Brainrot | ماب السرقة"><img class="for-light" src="images/categories/steal-a-brainrot-light.webp" alt="Steal a Brainrot | ماب السرقة"></div></a>
+            <a href="shop.html?cat=grow-a-garden" class="category-card" data-category="grow-a-garden" aria-label="Grow a Garden | ماب المزرعة"><div class="category-image"><img class="for-dark" src="images/categories/grow-a-garden.webp" alt="Grow a Garden | ماب المزرعة"><img class="for-light" src="images/categories/grow-a-garden-light.webp" alt="Grow a Garden | ماب المزرعة"></div></a>
+            <a href="shop.html?cat=speed-keyboard-escape" class="category-card" data-category="speed-keyboard-escape" aria-label="Speed Keyboard Escape | ماب الكيبورد"><div class="category-image"><img class="for-dark" src="images/categories/speed-keyboard-escape.webp" alt="Speed Keyboard Escape | ماب الكيبورد"><img class="for-light" src="images/categories/speed-keyboard-escape-light.webp" alt="Speed Keyboard Escape | ماب الكيبورد"></div></a>
+            <a href="shop.html?cat=brookhaven" class="category-card" data-category="brookhaven" aria-label="Brookhaven RP | ماب بروكهافن"><div class="category-image"><img class="for-dark" src="images/categories/brookhaven.webp" alt="Brookhaven RP | ماب بروكهافن"><img class="for-light" src="images/categories/brookhaven-light.webp" alt="Brookhaven RP | ماب بروكهافن"></div></a>
         </div>
     </section>
 
@@ -280,6 +355,7 @@
    
   <!-- ========== DEBUG SCRIPTS ========== -->
 <script src="product -data.js"></script>
+<script src="catalog.js"></script>
 <script src="script.js"></script>
 <script>
     window.addEventListener('load', function() {
@@ -323,7 +399,7 @@ if (shopSearchInput && shopSearchResults) {
                 return '<a href="' + getProductUrl(p) + '" class="search-result-item">' +
                        '<span class="search-result-name">' + p.name + '</span>' +
                        '<span class="search-result-price">JD ' + p.priceNew.toFixed(2) + '</span>' +
-                       '<img src="' + p.id + '.png" onerror="this.src=\'default.png\'" class="search-result-img" alt="' + p.name + '">' +
+                       '<img src="' + productImage(p) + '" onerror="this.src=\'default.png\'" class="search-result-img" alt="' + p.name + '">' +
                        '</a>';
             }).join('');
         }
@@ -454,20 +530,39 @@ if (currentGame === 'minecraft') {
 }
 </script>
     <script src="lang.js"></script>
-<style>
-@media (max-width:768px){
-  #header .nav-container{display:flex!important;justify-content:space-between;align-items:center;gap:4px;padding:8px 10px!important}
-  #header .games-center{display:flex!important;position:static;transform:none;flex:1;margin:0 6px!important;gap:2px;padding:3px}
-  #header .game-nav-btn{flex:1;justify-content:center;padding:6px}
-  #header .game-nav-btn span{display:none}
-  #header .nav-icons-group{display:flex!important;gap:4px}
-}
+
 </style>
-</style>
+
+
 <script>
-  var navBox = document.querySelector('#header .nav-container');
-  var navIcons = document.querySelector('#header .nav-icons-group');
-  if (navBox && navIcons) navBox.appendChild(navIcons);
+  // صفحة القسم: shop.html?cat=اسم-القسم
+  addEventListener('load', function () {
+    var cat = window.HYZEN_CAT;
+    var data = {"robux": ["Robux", "روبوكس", "Robux top-up services", "خدمات شحن الروبوكس"], "discord-nitro": ["Discord Nitro", "نيترو دسكورد", "Discord Nitro subscriptions", "خدمات تخص اشتراكات نيترو دسكورد"], "steam-games": ["Steam Games", "ألعاب ستيم", "Games for your Steam account", "خدمات تخص ألعاب ستيم"], "computer-accessories": ["Computer Accessories", "معدات الكمبيوتر", "Gear for your computer", "معدات وإكسسوارات للكمبيوتر"], "roblox-accounts": ["Roblox Accounts", "حسابات روبلوكس", "Services for Roblox accounts", "خدمات تخص حسابات روبلوكس"], "steam-accounts": ["Steam Accounts", "حسابات ستيم", "Services for Steam accounts", "خدمات تخص حسابات ستيم"], "steal-a-brainrot": ["Steal a Brainrot", "ماب السرقة", "Items for Steal a Brainrot", "أغراض ماب السرقة"], "grow-a-garden": ["Grow a Garden", "ماب المزرعة", "Items for Grow a Garden", "أغراض ماب المزرعة"], "speed-keyboard-escape": ["Speed Keyboard Escape", "ماب الكيبورد", "Items for Speed Keyboard Escape", "أغراض ماب الكيبورد"], "brookhaven": ["Brookhaven RP", "ماب بروكهافن", "Services for Brookhaven RP", "خدمات تخص ماب بروكهافن"]};
+    if (!cat || !data[cat]) return;
+    var d = data[cat], ar = localStorage.getItem('lang') === 'ar';
+    document.documentElement.classList.add('in-cat');
+    var title = document.querySelector('.shop-title');
+    title.textContent = d[ar ? 1 : 0];
+    var sub = title.nextElementSibling;
+    if (sub) sub.textContent = d[ar ? 3 : 2];
+    document.title = d[ar ? 1 : 0] + ' | Hyzen';
+    if (products.length) return;
+
+    var section = document.querySelector('.products-section');
+    var box = document.createElement('div');
+    box.className = 'soon-card';
+    box.dir = ar ? 'rtl' : 'ltr';
+    box.innerHTML = '<img class="for-dark" alt="" src="images/categories/' + cat + '.webp"><img class="for-light" alt="" src="images/categories/' + cat + '-light.webp">' +
+      '<span>' + (ar ? 'قريباً' : 'Coming Soon') + '</span>' +
+      '<p>' + (ar ? 'عم نجهّز هذا القسم، تابعنا على الإنستا لتعرف أول ما ينزل.' : 'We are preparing this section. Follow us on Instagram to hear first.') + '</p>' +
+      '<a href="https://instagram.com/roblox.store926" target="_blank" rel="noopener">' + (ar ? 'تابعنا على الإنستا' : 'Follow on Instagram') + '</a>';
+    section.parentNode.insertBefore(box, section);
+    section.style.display = 'none';
+    var tools = document.getElementById('shopSearchInput');
+    var wrap = tools && tools.closest('section');
+    if (wrap && wrap !== section && !wrap.classList.contains('shop-hero')) wrap.style.display = 'none';
+  });
 </script>
 
 </body>

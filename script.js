@@ -1,3 +1,7 @@
+function productImage(p) {
+    var img = p.image || (p.id + '.png');
+    return /^(data:|https?:|\/)/.test(img) ? img : '/' + img;
+}
 // ========== THEME TOGGLE ==========
 const themeToggle = document.getElementById('themeToggle');
 const htmlEl = document.documentElement;
@@ -172,7 +176,7 @@ function showToast(product) {
     const itemRow = document.createElement('div');
     itemRow.className = 'cart-toast-item';
     const image = document.createElement('img');
-    image.src = `/${product.id}.png`;
+    image.src = productImage(product);
     image.alt = '';
     image.onerror = () => { image.src = '/default.png'; };
     const details = document.createElement('div');
@@ -239,7 +243,7 @@ if (searchInput && searchResults) {
                     <a href="${getProductUrl(p)}" class="search-result-item">
                         <span class="search-result-name">${p.name}</span>
                         <span class="search-result-price">JD ${p.priceNew.toFixed(2)}</span>
-                        <img src="${p.id}.png" onerror="this.src='default.png'" class="search-result-img" alt="${p.name}">
+                        <img src="${productImage(p)}" onerror="this.src='default.png'" class="search-result-img" alt="${p.name}">
                     </a>
                 `).join('');
             }

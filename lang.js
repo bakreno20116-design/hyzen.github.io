@@ -309,18 +309,18 @@ Notify Me=خبروني
       m.setAttribute('role', 'switch');
       m.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px';
       var label = document.createElement('span');
+      label.textContent = lang === 'ar' ? 'الوضع الصباحي' : 'Light Mode';
       var track = document.createElement('span');
       var knob = document.createElement('span');
       track.dir = 'ltr';
-      track.style.cssText = 'display:block;width:40px;height:22px;border-radius:20px;position:relative;flex:none';
-      knob.style.cssText = 'display:block;width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:2px;transition:left .2s';
+      track.style.cssText = 'display:block;width:51px;height:31px;border-radius:31px;position:relative;flex:none;transition:background .3s';
+      knob.style.cssText = 'display:block;width:27px;height:27px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .3s';
       track.appendChild(knob);
       m.append(label, track);
       function paint() {
         var on = document.documentElement.getAttribute('data-theme') === 'light';
-        label.textContent = on ? (lang === 'ar' ? '☀️ صباحي' : '☀️ Sunny') : (lang === 'ar' ? '🌙 ليلي' : '🌙 Night');
-        track.style.background = on ? '#4a4a4a' : '#555';
-        knob.style.left = on ? '20px' : '2px';
+        track.style.background = on ? '#34c759' : 'rgba(120,120,128,.36)';
+        knob.style.transform = on ? 'translateX(20px)' : 'none';
         m.setAttribute('aria-checked', on);
       }
       m.onclick = function (e) {

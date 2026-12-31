@@ -55,7 +55,7 @@ if (product) {
 
     // ✅ تحميل الصورة (حسب رقم المنتج)
     if (imgEl) {
-        imgEl.src = `${product.id}.png`;
+        imgEl.src = productImage(product);
 
         imgEl.onerror = function () {
             this.src = "default.png"; // صورة احتياط

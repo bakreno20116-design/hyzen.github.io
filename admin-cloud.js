@@ -131,9 +131,76 @@
     loadDashboard(); loadOrders(); loadUsers();
   }
 
+  // ===== المنتجات: بتنحفظ بقاعدة البيانات عشان يشوفها كل الزوار =====
+  var base = JSON.parse(JSON.stringify(window.PRISTINE_PRODUCTS || []));
+  var current = null; // القائمة المحفوظة حالياً (null = لسا ما وصلت)
+  var localSave = window.saveProducts;
+
+  function merge(changes) {
+    var list = JSON.parse(JSON.stringify(base));
+    changes.forEach(function (p) {
+      var i = list.findIndex(function (x) { return x.id === p.id; });
+      if (p.deleted) { if (i >= 0) list.splice(i, 1); }
+      else if (i >= 0) list[i] = p;
+      else list.push(p);
+    });
+    return list;
+  }
+  function put(p) {
+    db().collection('products').doc(String(p.id)).set({ json: JSON.stringify(p) }).catch(fail);
+  }
+  function pushChanges(list, old) {
+    list.forEach(function (p) {
+      var before = old.find(function (x) { return x.id === p.id; });
+      if (!before || JSON.stringify(before) !== JSON.stringify(p)) put(p);
+    });
+    old.forEach(function (p) {
+      if (!list.some(function (x) { return x.id === p.id; })) put({ id: p.id, deleted: true });
+    });
+  }
+  window.saveProducts = function (list) {
+    localSave(list);
+    if (!current) return;
+    pushChanges(list, current);
+    current = JSON.parse(JSON.stringify(list));
+  };
+
+  function watchProducts() {
+    var first = true;
+    return db().collection('products').onSnapshot(function (s) {
+      var changes = s.docs.map(function (d) { return JSON.parse(d.data().json); });
+      var local = JSON.parse(localStorage.getItem('editedProducts') || 'null');
+      current = merge(changes);
+      // أول مرة: ارفع التعديلات اللي كانت محفوظة على هذا الجهاز بس
+      if (first && !changes.length && local && local.length) {
+        pushChanges(local, current);
+        current = local;
+      }
+      first = false;
+      localSave(current);
+      loadProducts(); loadDashboard();
+    }, fail);
+  }
+
+  // اختيار صورة من الجهاز (بتتصغر وبتنحفظ مع المنتج)
+  document.getElementById('prodFile').addEventListener('change', function () {
+    var file = this.files[0];
+    if (!file) return;
+    var img = new Image();
+    img.onload = function () {
+      var k = Math.min(1, 450 / Math.max(img.width, img.height));
+      var cv = document.createElement('canvas');
+      cv.width = img.width * k; cv.height = img.height * k;
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      document.getElementById('prodImage').value = cv.toDataURL('image/webp', 0.8);
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+  });
+
   window.getHyzenFirebaseAuth().onAuthStateChanged(function (user) {
     stop.forEach(function (f) { f(); }); stop = [];
-    if (!user || user.email !== 'bakreno20116@gmail.com' || !user.emailVerified) return;
+    if (!user || ['bakreno20116@gmail.com', 'robloxstore2012795@gmail.com'].indexOf(user.email) < 0 || !user.emailVerified) return;
     stop.push(db().collection('orders').orderBy('createdAt', 'desc').limit(500).onSnapshot(function (s) {
       orders = s.docs.map(function (d) {
         var o = d.data();
@@ -143,6 +210,8 @@
       });
       refresh();
     }, fail));
+    current = null;
+    stop.push(watchProducts());
     stop.push(db().collection('banned').onSnapshot(function (s) {
       banned = s.docs.map(function (d) { return d.id; });
       refresh();

@@ -56,7 +56,8 @@ function showToast(message, type = 'success') {
 async function saveFirebaseUser(user, provider) {
     const name = user.displayName || user.email || 'Hyzen customer';
     const token = await user.getIdTokenResult(true);
-    const isAdmin = token.claims.admin === true;
+    const isAdmin = token.claims.admin === true ||
+        (user.emailVerified && ['bakreno20116@gmail.com', 'robloxstore2012795@gmail.com'].includes((user.email || '').toLowerCase()));
     const sessionUser = {
         uid: user.uid,
         name,
@@ -96,7 +97,7 @@ function authErrorMessage(error) {
 }
 
 async function finishSignIn(user, provider) {
-    const isAdminAccount = (user.email || '').toLowerCase() === 'bakreno20116@gmail.com';
+    const isAdminAccount = ['bakreno20116@gmail.com', 'robloxstore2012795@gmail.com'].includes((user.email || '').toLowerCase());
     if (isAdminAccount) {
         try {
             const grantAdminRole = firebase.app().functions('us-central1').httpsCallable('ensureAdminRole');
