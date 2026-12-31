@@ -625,7 +625,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class="cart-item">
 
                             <div class="cart-item-image">
-                                <img src="${item.id}.png"
+                                <img src="${productImage({ id: item.productId || item.id, image: item.image })}"
                                      alt="${item.name}"
                                      onerror="this.src='default.png'">
                             </div>

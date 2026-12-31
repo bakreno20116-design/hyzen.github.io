@@ -192,7 +192,7 @@
       var cv = document.createElement('canvas');
       cv.width = img.width * k; cv.height = img.height * k;
       cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      document.getElementById('prodImage').value = cv.toDataURL('image/webp', 0.8);
+      document.getElementById('prodImage').value = cv.toDataURL('image/jpeg', 0.8);
       URL.revokeObjectURL(img.src);
     };
     img.src = URL.createObjectURL(file);

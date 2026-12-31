@@ -11,6 +11,20 @@
     else products.push(p);
   });
 
+  window.HYZEN_PROJECT = 'gen-lang-client-0890631549';
+  window.HYZEN_KEY = 'AIzaSyCYRUWXwT6oDXkbIIlBPx2ZjmzZytwG7UY';
+  // منتجات Brainrot لازم تختار نوعها من صفحة المنتج
+  var originalAdd = window.addToCart;
+  window.addToCart = function (event, id) {
+    var p = products.find(function (x) { return x.id === id; });
+    if (p && (p.category === 'steal-a-brainrot' || (p.gallery && p.gallery.length))) {
+      event.preventDefault(); event.stopPropagation();
+      location.href = '/product.html?id=' + id;
+      return;
+    }
+    originalAdd(event, id);
+  };
+
   var cat = new URLSearchParams(location.search).get('cat');
   if (cat && document.querySelector('.categories-section')) {
     window.HYZEN_CAT = cat;
