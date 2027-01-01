@@ -14,9 +14,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">    
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="/web.png?v=2" />
-<link rel="icon" type="image/png" sizes="192x192" href="/web.png?v=2" />
-<link rel="apple-touch-icon" href="/web.png?v=2" />
     
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hyzen Shop">
@@ -73,6 +70,8 @@ body{overflow-x:hidden}
   -webkit-mask:url(/keyboard-mask.png) center/contain no-repeat;mask:url(/keyboard-mask.png) center/contain no-repeat;animation:kbRgb 3s linear infinite}
 @keyframes kbRgb{from{background-position:0 0}to{background-position:150% 0}}
 </style>
+    <link rel="icon" type="image/png" href="/web.png?v=4">
+    <link rel="apple-touch-icon" href="/web.png?v=4">
 </head>
 <body>
 
@@ -81,7 +80,8 @@ body{overflow-x:hidden}
     <div class="bg-blur-2"></div>
 
     <!-- ========== HEADER ========== -->
-<style>
+<style>#header .logo .site-logo{display:block;height:60px;width:auto;max-width:none}@media (max-width:768px){#header .logo .site-logo{height:46px}}</style>
+    <style>
   #header .nav-container{
     display:grid !important;
     grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;
@@ -136,13 +136,7 @@ body{overflow-x:hidden}
     </div>
 
         <!-- اللوقو (بالنص، وهو كبسة الهوم) -->
-        <a href="/" class="logo" aria-label="Home">
-            <span class="logo-main">Hyzen</span>
-            <div class="logo-bottom">
-                <span class="logo-line"></span>
-                <span class="logo-sub">SHOP</span>
-            </div>
-        </a>
+        <a href="/" class="logo" aria-label="Home"><img class="site-logo" src="/logo.png" alt="Hyzen Store"></a>
 
         <!-- أيقونات -->
         <div class="nav-actions">
