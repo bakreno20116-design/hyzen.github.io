@@ -85,3 +85,26 @@
     save(list);
   };
 })();
+
+// شريط الحالة: هل التغييرات عم توصل للزبائن؟
+(function () {
+  var bar = document.createElement('div');
+  bar.dir = 'rtl';
+  bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:5000;padding:12px;text-align:center;font-weight:700;color:#fff;background:#555';
+  bar.textContent = 'جاري فحص الاتصال…';
+  document.body.appendChild(bar);
+  function show(color, text) { bar.style.background = color; bar.textContent = text; }
+  window.getHyzenFirebaseAuth().onAuthStateChanged(function (user) {
+    var owners = ['bakreno20116@gmail.com', 'robloxstore2012795@gmail.com'];
+    if (!user || owners.indexOf(user.email) < 0 || !user.emailVerified) {
+      return show('#b91c1c', 'التغييرات ما بتوصل للزبائن: أنت داخل بـ ' + (user ? user.email : 'بدون حساب Firebase') + '. اطلع وادخل بزر Google بإيميل الأدمن.');
+    }
+    var ref = firebase.firestore().collection('gallery').doc('connection-check');
+    ref.set({ src: '' }).then(function () {
+      show('#15803d', 'متصل ✓ التغييرات بتوصل لكل الزبائن (' + user.email + ')');
+      ref.delete();
+    }).catch(function (e) {
+      show('#b91c1c', 'التغييرات ما بتوصل للزبائن (' + e.code + '): انشر ملف firestore.rules الجديد على Firebase.');
+    });
+  });
+})();
