@@ -40,7 +40,7 @@
 
   function setBan(name, on) {
     var ref = db().collection('banned').doc(name);
-    (on ? ref.set({ at: firebase.firestore.FieldValue.serverTimestamp() }) : ref.delete()).catch(fail);
+    return (on ? ref.set({ at: firebase.firestore.FieldValue.serverTimestamp() }) : ref.delete()).catch(function (e) { fail(e); throw e; });
   }
 
   var originalViewOrder = window.viewOrder;
@@ -95,9 +95,11 @@
       '<button class="filter-tab" id="banUser">' + (u.status === 'banned' ? 'إلغاء الحظر' : 'حظر حساب الإنستا') + '</button></div>';
     body.querySelector('#banUser').onclick = function () {
       var on = u.status !== 'banned';
-      if (!confirm(on ? 'تحظر هذا الزبون؟' : 'تلغي الحظر؟')) return;
-      u.instagrams.forEach(function (i) { setBan(i, on); });
-      closeUserModal();
+      hyzenAsk(on ? 'تحظر هذا الزبون؟' : 'تلغي الحظر؟').then(function (yes) {
+        if (!yes) return;
+        u.instagrams.forEach(function (i) { setBan(i, on); });
+        closeUserModal();
+      });
     };
     document.getElementById('userModal').classList.add('show');
   };
@@ -110,13 +112,48 @@
     '<button class="filter-tab" id="banAdd">حظر</button><div id="banList" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px"></div>';
   var page = document.getElementById('page-users');
   page.insertBefore(panel, page.firstChild);
-  panel.querySelector('#banAdd').onclick = function () {
-    var input = panel.querySelector('#banName');
+  var input = panel.querySelector('#banName');
+  function note(text) {
+    var n = document.createElement('div');
+    n.dir = 'rtl';
+    n.textContent = text;
+    n.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9500;background:#15803d;color:#fff;padding:14px 22px;border-radius:14px;font-weight:700';
+    document.body.appendChild(n);
+    setTimeout(function () { n.remove(); }, 3500);
+  }
+  function banTyped() {
     var name = input.value.trim().replace(/^@/, '').toLowerCase();
-    if (!/^[a-z0-9._]{1,30}$/.test(name) || !/[a-z0-9]/.test(name)) return alert('اسم غير صحيح');
-    setBan(name, true);
+    if (!name) return true;
+    if (!/^[a-z0-9._]{1,30}$/.test(name) || !/[a-z0-9]/.test(name)) { alert('اسم غير صحيح'); return false; }
+    setBan(name, true).then(function () { note('تم الحظر ✓ @' + name); });
     input.value = '';
-  };
+    return true;
+  }
+
+  // صفحة كل المحظورين، مرقّمة من 1
+  var pageView = document.createElement('div');
+  pageView.dir = 'rtl';
+  pageView.style.cssText = 'position:fixed;inset:0;z-index:4000;background:#0a0a0a;color:#fff;overflow-y:auto;padding:24px 16px 90px;display:none';
+  document.body.appendChild(pageView);
+  function drawBanned() {
+    pageView.innerHTML = '<div style="max-width:600px;margin:auto"><button class="filter-tab" data-back>رجوع</button><h2>المحظورين (' + banned.length + ')</h2><div data-list></div></div>';
+    pageView.querySelector('[data-back]').onclick = function () { pageView.style.display = 'none'; };
+    var list = pageView.querySelector('[data-list]');
+    if (!banned.length) list.textContent = 'ما في حسابات محظورة.';
+    banned.forEach(function (name, i) {
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:12px;align-items:center;padding:14px;border-bottom:1px solid #222';
+      var num = document.createElement('b'); num.textContent = (i + 1) + '.';
+      var who = document.createElement('span'); who.dir = 'ltr'; who.style.flex = '1'; who.style.textAlign = 'right'; who.textContent = '@' + name;
+      var off = document.createElement('button'); off.className = 'filter-tab'; off.textContent = 'إلغاء الحظر';
+      off.onclick = function () { hyzenAsk('تلغي حظر ' + name + '؟').then(function (yes) { if (yes) setBan(name, false); }); };
+      row.append(num, who, off);
+      list.appendChild(row);
+    });
+  }
+  function openBanned() { drawBanned(); pageView.style.display = 'block'; }
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); banTyped(); } });
+  panel.querySelector('#banAdd').onclick = function () { if (banTyped()) openBanned(); };
 
   function refresh() {
     var list = panel.querySelector('#banList');
@@ -125,9 +162,10 @@
       var b = document.createElement('button');
       b.className = 'filter-tab';
       b.textContent = name + ' ✕';
-      b.onclick = function () { if (confirm('تلغي حظر ' + name + '؟')) setBan(name, false); };
+      b.onclick = function () { hyzenAsk('تلغي حظر ' + name + '؟').then(function (yes) { if (yes) setBan(name, false); }); };
       list.appendChild(b);
     });
+    if (pageView.style.display === 'block') drawBanned();
     loadDashboard(); loadOrders(); loadUsers();
   }
 

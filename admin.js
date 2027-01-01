@@ -841,8 +841,8 @@ function clearAllData() {
 }
 
 // ========== LOGOUT ==========
-function logout() {
-    if (!confirm('Logout?')) return;
+async function logout() {
+    if (!(await hyzenAsk('هل أنت متأكد من تسجيل الخروج؟'))) return;
     localStorage.removeItem('isLoggedIn');
     localStorage.removeItem('isAdmin');
     localStorage.removeItem('userEmail');

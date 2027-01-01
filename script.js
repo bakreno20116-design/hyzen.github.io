@@ -1,3 +1,23 @@
+// نافذة "هل أنت متأكد؟" بدل رسالة المتصفح
+window.hyzenAsk = function (question) {
+    return new Promise(function (resolve) {
+        var ar = localStorage.getItem('lang') === 'ar' || /[\u0600-\u06FF]/.test(question);
+        var wrap = document.createElement('div');
+        wrap.style.cssText = 'position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px';
+        wrap.innerHTML = '<div role="dialog" aria-modal="true" dir="' + (ar ? 'rtl' : 'ltr') + '" style="background:#121212;color:#fff;border:1px solid #444;border-radius:22px;padding:26px;max-width:340px;width:100%;text-align:center">' +
+            '<p style="font-size:18px;margin:0 0 20px"></p><div style="display:flex;gap:10px">' +
+            '<button type="button" data-a="1" style="flex:1;padding:13px;border-radius:12px;border:0;background:#a6a6a6;color:#000;font-weight:700;cursor:pointer">' + (ar ? 'نعم' : 'Yes') + '</button>' +
+            '<button type="button" data-a="0" style="flex:1;padding:13px;border-radius:12px;border:1px solid #666;background:none;color:#fff;cursor:pointer">' + (ar ? 'لا' : 'No') + '</button></div></div>';
+        wrap.querySelector('p').textContent = question;
+        wrap.onclick = function (e) {
+            var a = e.target.getAttribute('data-a');
+            if (a === null && e.target !== wrap) return;
+            wrap.remove();
+            resolve(a === '1');
+        };
+        document.body.appendChild(wrap);
+    });
+};
 function productImage(p) {
     var img = p.image || (p.id + '.png');
     return /^(data:|https?:|\/)/.test(img) ? img : '/' + img;
@@ -466,7 +486,8 @@ async function getAuthForLogout() {
 
 // Logout
 async function handleLogout() {
-    if (!confirm('Are you sure you want to logout?')) return;
+    var ar = localStorage.getItem('lang') === 'ar';
+    if (!(await hyzenAsk(ar ? 'هل أنت متأكد من تسجيل الخروج؟' : 'Are you sure you want to log out?'))) return;
     try {
         const auth = await getAuthForLogout();
         await auth?.signOut();
